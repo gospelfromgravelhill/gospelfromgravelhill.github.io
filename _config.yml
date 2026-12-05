@@ -24,7 +24,7 @@ markdown: kramdown
 theme: null
 
 # Google Analytics
-google_analytics: "G-R9BBEB12ES"
+google_analytics: "G-L646CYSXLD" # GA4 property gospel.fromgravelhill.ca (From Gravel Hill Enterprises account)
 
 # Plugins
 plugins:
