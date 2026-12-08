@@ -11,11 +11,12 @@ This Book is available to read online and download as a `.cbz` archive.
 
 <div class="book-pages">
   {% for i in (1..153) %}
-    <img src="{{ '/assets/books/G-Albert-Ramsay-Sowing-and-Reaping-in-the-Garden-of-the-Gulf/page' | append: i | prepend: '000' | slice: -3 | append: '.jpg' | relative_url }}" alt="Page {{ i }}" loading="lazy" />
+    {% assign n = i | prepend: '00' | slice: -3, 3 %}
+    <img src="{{ site.archive_url }}/books/garden-of-the-gulf/page{{ n }}.jpg" alt="Page {{ i }}" loading="lazy" />
   {% endfor %}
 </div>
 
 ## 📥 Download
 
-<a href="{{ '/assets/books/G-Albert-Ramsay-Sowing-and-Reaping-in-the-Garden-of-the-Gulf.cbz' | relative_url }}" download class="button">Download .CBZ File</a><br>
-<a href="{{ '/assets/books/G-Albert-Ramsay-Sowing-and-Reaping-in-the-Garden-of-the-Gulf.pdf' | relative_url }}" download class="button">Download .pdf File</a>
+<a href="{{ site.archive_url }}/books/G-Albert-Ramsay-Sowing-and-Reaping-in-the-Garden-of-the-Gulf.cbz" download class="button">Download .CBZ File</a><br>
+<a href="{{ site.archive_url }}/books/G-Albert-Ramsay-Sowing-and-Reaping-in-the-Garden-of-the-Gulf.pdf" download class="button">Download .pdf File</a>

@@ -7,14 +7,14 @@ author: Brody Thibodeau
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Brody-Thibodeau/Brody-Thibodeau-Buddys-Bubbles.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Brody-Thibodeau/Brody-Thibodeau-Buddys-Bubbles.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Brody-Thibodeau/Brody-Thibodeau-Buddys-Bubbles.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Brody-Thibodeau/Brody-Thibodeau-Buddys-Bubbles.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

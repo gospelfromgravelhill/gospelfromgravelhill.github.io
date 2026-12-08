@@ -6,14 +6,14 @@ category: tracts
 ---
 
 <iframe 
-    src="{{ '/assets/tracts/Tract-A-New-Song.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/tracts/Tract-A-New-Song.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/tracts/Tract-A-New-Song.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/tracts/Tract-A-New-Song.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

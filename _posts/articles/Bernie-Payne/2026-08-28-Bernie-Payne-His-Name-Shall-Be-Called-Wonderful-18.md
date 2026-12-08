@@ -7,14 +7,14 @@ author: Bernie Payne
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Bernie-Payne/Bernie-Payne-His-Name-Shall-Be-Called-Wonderful-18.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Bernie-Payne/Bernie-Payne-His-Name-Shall-Be-Called-Wonderful-18.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Bernie-Payne/Bernie-Payne-His-Name-Shall-Be-Called-Wonderful-18.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Bernie-Payne/Bernie-Payne-His-Name-Shall-Be-Called-Wonderful-18.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

@@ -7,14 +7,14 @@ author: Peter Ramsay
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Peter-Ramsay/Peter-Ramsay-Five-Spiritual-Lessons-from-the-Confederation-Bridge.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Peter-Ramsay/Peter-Ramsay-Five-Spiritual-Lessons-from-the-Confederation-Bridge.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Peter-Ramsay/Peter-Ramsay-Five-Spiritual-Lessons-from-the-Confederation-Bridge.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Peter-Ramsay/Peter-Ramsay-Five-Spiritual-Lessons-from-the-Confederation-Bridge.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

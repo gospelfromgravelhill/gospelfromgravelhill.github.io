@@ -7,14 +7,14 @@ author: Joel Portman
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Joel-Portman/Joel-Portman-Elements-to-Assure.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Joel-Portman/Joel-Portman-Elements-to-Assure.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Joel-Portman/Joel-Portman-Elements-to-Assure.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Joel-Portman/Joel-Portman-Elements-to-Assure.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>
