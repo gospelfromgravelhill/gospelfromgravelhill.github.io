@@ -136,7 +136,10 @@ MENU STYLING
 .js {
 
 	.nav-collapse {
+		display: block;
 		position: relative;
+		top: auto;
+		box-shadow: none;
 		max-height: none;
 
 		&.closed {
@@ -149,7 +152,8 @@ MENU STYLING
 	}
 }
 
-.nav-toggle {
+.nav-toggle,
+.js .nav-toggle {
 	display: none;
 }
 

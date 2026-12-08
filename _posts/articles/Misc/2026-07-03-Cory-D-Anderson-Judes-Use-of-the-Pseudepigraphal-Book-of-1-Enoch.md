@@ -6,15 +6,4 @@ category: articles
 author: Cory D. Anderson
 ---
 
-<iframe 
-    src="{{ site.archive_url }}/articles/Misc/Cory-D-Anderson-Judes-Use-of-the-Pseudepigraphal-Book-of-1-Enoch.pdf" 
-    width="100%" 
-    height="800px" 
-    style="border: none;">
-</iframe>
-
-<p>
-    <a href="{{ site.archive_url }}/articles/Misc/Cory-D-Anderson-Judes-Use-of-the-Pseudepigraphal-Book-of-1-Enoch.pdf" target="_blank" rel="noopener">
-        📄 Open the PDF in a new tab
-    </a>
-</p>
+{% include pdf.html file="articles/Misc/Cory-D-Anderson-Judes-Use-of-the-Pseudepigraphal-Book-of-1-Enoch.pdf" %}

@@ -6,17 +6,27 @@
             </a>
         </h1>
 
-        <nav class="nav-collapse">
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path fill-rule="evenodd" d="M2.5 12.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm0-4a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11z"/>
+            </svg>
+        </button>
+
+        <nav class="nav-collapse" id="site-nav" aria-label="Main">
             <ul class="noList">
                 {%- for link in site.navigation -%}
                     {%- assign current = nil -%}
 
-                    {%- if page.url contains link.url or forloop.first and page.url == '/' or page.url == 'index.html' -%}
+                    {%- if link.url == '/' -%}
+                        {%- if page.url == '/' or page.url == '/index.html' -%}
+                            {%- assign current = 'current' -%}
+                        {%- endif -%}
+                    {%- elsif page.url contains link.url -%}
                         {%- assign current = 'current' -%}
                     {%- endif -%}
 
                     <li class="element {%- if forloop.first -%}first{%- endif -%} {{ current }} {%- if forloop.last -%}last{%- endif -%}">
-                        <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+                        <a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title }}</a>
                     </li>
                 {%- endfor -%}
             </ul>
