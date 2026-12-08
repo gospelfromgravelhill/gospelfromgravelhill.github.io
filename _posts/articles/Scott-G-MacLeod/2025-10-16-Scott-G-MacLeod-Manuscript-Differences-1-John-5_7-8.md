@@ -7,14 +7,14 @@ author: Scott G MacLeod
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Scott-G-MacLeod/Scott-G-MacLeod-Manuscript-Differences-1-John-5_7-8.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Scott-G-MacLeod/Scott-G-MacLeod-Manuscript-Differences-1-John-5_7-8.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Scott-G-MacLeod/Scott-G-MacLeod-Manuscript-Differences-1-John-5_7-8.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Scott-G-MacLeod/Scott-G-MacLeod-Manuscript-Differences-1-John-5_7-8.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

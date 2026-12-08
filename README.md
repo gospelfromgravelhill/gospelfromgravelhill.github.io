@@ -18,11 +18,15 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
 - Jekyll: `_includes/`, `_layouts/`, `_posts/`, `_sass/`, `_config.yml`, `Gemfile`
 - Pages: `index.html`, `about.md`, `articles.md`, `audio.md`, `books.md`, `charts.md`, `tracts.md`, `recent.md`, `thank-you.md`, `404.html`
 - Search: `search.md`, `search.json`
-- Assets: `assets/`
+- Assets: `assets/` (site images, CSS, JS, lightbox only)
+- Large files (articles, audio, books, tracts) live on the Internet Archive item
+  [gospel-from-gravel-hill-library](https://archive.org/details/gospel-from-gravel-hill-library).
+  Posts link to them with `{{ site.archive_url }}/<folder>/<file>` (set in `_config.yml`).
 - Custom domain via `CNAME`
 
 ## ✍️ Editing Content
 - **Posts**: add to `_posts/` with standard Jekyll front matter.
+- **PDFs / MP3s / book pages**: upload to the Internet Archive item first (`ia upload gospel-from-gravel-hill-library ...`), then link with `{{ site.archive_url }}/tracts/Tract-Name.pdf`. Do not add them to `assets/`.
 - **Sections**: update the respective `*.md` pages; many layouts live under `_layouts/` and `_includes/`.
 - **Search index**: if you modify collections, ensure `search.json` generation still includes desired fields.
 

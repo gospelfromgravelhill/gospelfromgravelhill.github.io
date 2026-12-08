@@ -7,6 +7,9 @@ author: "Marc MacArthur"
 company_name: "From Gravel Hill Enterprises"
 company_url: "https://fromgravelhill.ca/"
 
+# Large files (articles, audio, books, tracts) are hosted on the Internet Archive
+archive_url: "https://archive.org/download/gospel-from-gravel-hill-library"
+
 lang: "en-CA"
 timezone: "America/Halifax"
 

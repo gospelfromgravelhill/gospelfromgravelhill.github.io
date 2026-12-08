@@ -7,14 +7,14 @@ author: Ralph Ramsay
 ---
 
 <iframe 
-    src="{{ '/assets/articles/Ralph-Ramsay/Ralph-Ramsay-The-Little-Brook-Tract.pdf' | relative_url }}" 
+    src="{{ site.archive_url }}/articles/Ralph-Ramsay/Ralph-Ramsay-The-Little-Brook-Tract.pdf" 
     width="100%" 
     height="800px" 
     style="border: none;">
 </iframe>
 
 <p>
-    <a href="{{ '/assets/articles/Ralph-Ramsay/Ralph-Ramsay-The-Little-Brook-Tract.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/articles/Ralph-Ramsay/Ralph-Ramsay-The-Little-Brook-Tract.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

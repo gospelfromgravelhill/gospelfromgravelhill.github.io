@@ -6,7 +6,7 @@ category: tracts
 ---
 
 <iframe
-    src="{{ '/assets/tracts/Tract-Zoo-Baby.pdf' | relative_url }}"
+    src="{{ site.archive_url }}/tracts/Tract-Zoo-Baby.pdf"
     width="100%"
     height="800px"
     style="border: none;"
@@ -14,7 +14,7 @@ category: tracts
 </iframe>
 
 <p>
-    <a href="{{ '/assets/tracts/Tract-Zoo-Baby.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/tracts/Tract-Zoo-Baby.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

@@ -7,7 +7,7 @@ slug: tract-my-journey-to-christ
 ---
 
 <iframe
-    src="{{ '/assets/tracts/Tract-My-Journey-to-Christ-Revised-2025.pdf' | relative_url }}"
+    src="{{ site.archive_url }}/tracts/Tract-My-Journey-to-Christ-Revised-2025.pdf"
     width="100%"
     height="800px"
     style="border: none;"
@@ -15,7 +15,7 @@ slug: tract-my-journey-to-christ
 </iframe>
 
 <p>
-    <a href="{{ '/assets/tracts/Tract-My-Journey-to-Christ-Revised-2025.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/tracts/Tract-My-Journey-to-Christ-Revised-2025.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>

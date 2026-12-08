@@ -6,7 +6,7 @@ category: tracts
 ---
 
 <iframe
-    src="{{ '/assets/tracts/Tract-Ice-Rider.pdf' | relative_url }}"
+    src="{{ site.archive_url }}/tracts/Tract-Ice-Rider.pdf"
     width="100%"
     height="800px"
     style="border: none;"
@@ -14,7 +14,7 @@ category: tracts
 </iframe>
 
 <p>
-    <a href="{{ '/assets/tracts/Tract-Ice-Rider.pdf' | relative_url }}" target="_blank" rel="noopener">
+    <a href="{{ site.archive_url }}/tracts/Tract-Ice-Rider.pdf" target="_blank" rel="noopener">
         📄 Open the PDF in a new tab
     </a>
 </p>
