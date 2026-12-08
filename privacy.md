@@ -1,9 +1,12 @@
 ---
-layout: page
+layout: default
 title: "Privacy"
 permalink: /privacy/
 description: "How The Gospel from Gravel Hill uses Google Analytics and what information is collected."
 ---
+
+<h1 class="pageTitle">Privacy</h1>
+
 
 *Last updated: December 2026*
 
@@ -16,4 +19,4 @@ description: "How The Gospel from Gravel Hill uses Google Analytics and what inf
   <li>Reports are viewed only by From Gravel Hill Enterprises, which builds and maintains this site, and are used to improve it.</li>
 </ul>
 <p>The site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy statement</a>. Google's handling of analytics data is described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.</p>
-<p>Questions: <a href="mailto:info@fromgravelhill.ca">info@fromgravelhill.ca</a>. If this policy changes, the new version will appear here with a new date.</p>
+<p>Questions: <a href="mailto:gospel@fromgravelhill.ca">gospel@fromgravelhill.ca</a>. If this policy changes, the new version will appear here with a new date.</p>

@@ -1,6 +1,8 @@
 ---
 ---
 
+@use "sass:color";
+
 // Reset
 @use "normalize" as *;
 
@@ -27,53 +29,44 @@
 
 
 /* =========================================================
-   Mobile Navigation
+   Header title and menu button (phones)
+   The title stays on one line and never runs under the menu button.
    ========================================================= */
 
 @media (max-width: 799px) {
-	.nav-toggle {
-		-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-		-webkit-touch-callout: none;
-		-webkit-user-select: none;
-		-moz-user-select: none;
-		-ms-user-select: none;
-		user-select: none;
-
-		display: inline-flex;
+	.header .container {
+		display: flex;
 		align-items: center;
-		justify-content: center;
+		height: 100%;
+	}
 
-		position: relative;
-		right: 2rem;
+	.header h1.logo {
+		float: none;
+		flex: 1 1 auto;
+		min-width: 0;
+		padding-left: 1rem;
+		padding-right: 0.5rem;
+		font-size: clamp(0.8rem, 3.9vw, 1rem);
+		line-height: 1.2;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 
-		float: right;
-		margin-top: 0.5em;
-		padding: 0;
-
-		line-height: 1;
-		color: inherit;
-		text-decoration: none;
-
-		background: transparent;
-		border-radius: 0;
-
-		&:hover {
-			background: transparent;
-		}
-
-		svg {
-			width: 28px;
-			height: 28px;
-		}
+	.header .nav-toggle {
+		float: none;
+		flex: 0 0 auto;
+		margin: 0 0.5rem 0 0;
 	}
 }
 
+/* Desktop: keep the long title on one line where it fits */
 @media (min-width: 800px) {
-	.nav-toggle {
-		display: none !important;
+	.header h1.logo {
+		font-size: clamp(2rem, 4.6vw, 3.25rem);
+		letter-spacing: -0.04em;
 	}
 }
-
 
 /* =========================================================
    Pagination
@@ -416,4 +409,299 @@ html[data-theme="dark"] .post .featuredImage::before {
 .search-result__excerpt {
 	margin-top: 0.35rem;
 	margin-bottom: 0;
+}
+
+
+/* =========================================================
+   Section intro and Audio page
+   ========================================================= */
+
+.section-intro {
+	text-align: center;
+	opacity: 0.85;
+}
+
+.audio-jump {
+	margin: 0 0 1.5rem;
+	text-align: center;
+	font-family: $sans-serif;
+
+	a {
+		text-decoration: none;
+	}
+}
+
+.audio-group {
+	margin-bottom: 2rem;
+
+	h2 {
+		margin-bottom: 0.5rem;
+		scroll-margin-top: 72px;
+	}
+}
+
+.audio-list li {
+	margin-bottom: 0.35rem;
+}
+
+
+/* =========================================================
+   PDF viewer (_includes/pdf.html)
+   Phones/tablets: cover + button. Desktop: the PDF is shown in the page.
+   ========================================================= */
+
+.pdf-viewer {
+	margin: 1.5rem 0 2rem;
+	text-align: center;
+}
+
+.pdf-viewer__cover {
+	display: inline-block;
+	margin-bottom: 1rem;
+
+	img {
+		display: block;
+		width: 100%;
+		max-width: 300px;
+		height: auto;
+		margin: 0 auto;
+		border: 1px solid rgba(127, 127, 127, 0.35);
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+	}
+}
+
+.pdf-viewer__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 1rem;
+}
+
+a.button.pdf-viewer__open {
+	margin-top: 0;
+	padding: 0.75rem 1.75rem;
+	font-size: 1.05em;
+	background: $primary-color;
+	color: #fff;
+
+	&:hover,
+	&:focus-visible {
+		background: color.adjust($primary-color, $lightness: -10%);
+		color: #fff;
+	}
+}
+
+.pdf-viewer__hint {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.pdf-viewer__frame {
+	display: none;
+	width: 100%;
+	height: 85vh;
+	min-height: 600px;
+	border: 1px solid rgba(127, 127, 127, 0.35);
+}
+
+// Only large screens with a mouse can show a PDF inside the page reliably
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+	.pdf-viewer__frame {
+		display: block;
+	}
+
+	.pdf-viewer__cover {
+		display: none;
+	}
+}
+
+
+/* =========================================================
+   Contact form
+   ========================================================= */
+
+.contact-form {
+	max-width: 640px;
+	margin: 0 auto;
+
+	label {
+		display: block;
+		margin-top: 1rem;
+		font-weight: 700;
+	}
+
+	button[type="submit"] {
+		margin-top: 1.25rem;
+	}
+
+	button[disabled] {
+		opacity: 0.6;
+		cursor: wait;
+	}
+}
+
+.contact-form__trap {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.contact-form__status {
+	min-height: 1.5em;
+	margin-top: 0.75rem;
+}
+
+.contact-thanks {
+	max-width: 640px;
+	margin: 2rem auto;
+	text-align: center;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.contact-form__note {
+	max-width: 640px;
+	margin: 2rem auto 0;
+	font-size: 0.85em;
+	text-align: center;
+	opacity: 0.7;
+}
+
+
+/* =========================================================
+   Book page viewer (assets/js/book-viewer.js)
+   ========================================================= */
+
+html.book-viewer-open {
+	overflow: hidden;
+}
+
+.book-pages a {
+	cursor: zoom-in;
+}
+
+.book-viewer {
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 0.5rem 1rem;
+	background: rgba(0, 0, 0, 0.92);
+	color: #fff;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.book-viewer__figure {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 100%;
+	max-height: 100%;
+	margin: 0;
+}
+
+.book-viewer__img {
+	display: block;
+	max-width: min(92vw, 900px);
+	max-height: calc(100vh - 7rem);
+	width: auto;
+	height: auto;
+	margin: 0 !important;
+	background: #fff;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+	transition: opacity 0.15s ease;
+}
+
+.book-viewer.is-loading .book-viewer__img {
+	opacity: 0.35;
+}
+
+.book-viewer__caption {
+	margin-top: 0.6rem;
+	font-family: $sans-serif;
+	font-size: 0.9rem;
+	color: #ddd;
+}
+
+.book-viewer__spinner {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 36px;
+	height: 36px;
+	margin: -18px 0 0 -18px;
+	border: 3px solid rgba(255, 255, 255, 0.3);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: book-viewer-spin 0.8s linear infinite;
+}
+
+.book-viewer.is-loading .book-viewer__spinner {
+	display: block;
+}
+
+@keyframes book-viewer-spin {
+	to { transform: rotate(360deg); }
+}
+
+.book-viewer button {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	font-size: 2.25rem;
+	line-height: 1;
+	color: #fff;
+	background: rgba(255, 255, 255, 0.12);
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(255, 255, 255, 0.28);
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	&[disabled] {
+		opacity: 0.25;
+		cursor: default;
+	}
+}
+
+.book-viewer__close {
+	top: 0.5rem;
+	right: 0.5rem;
+}
+
+.book-viewer__prev {
+	left: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.book-viewer__next {
+	right: 0.5rem;
+	top: 50%;
+	transform: translateY(-50%);
 }

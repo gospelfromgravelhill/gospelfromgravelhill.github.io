@@ -3,7 +3,7 @@
 		<p class="copy">
 			&copy; {{ site.time | date: '%Y' }}
 			<a href="{{ site.company_url }}">{{ site.company_name }}</a> — Created by 
-			<a href="mailto:Marc@fromgravelhill.ca">Marc MacArthur</a> —
+			<a href="mailto:gospel@fromgravelhill.ca">Marc MacArthur</a> —
 			Powered by <a href="https://jekyllrb.com/">Jekyll</a> —
 			<a href="{{ '/privacy/' | relative_url }}">Privacy</a>
 		</p>
@@ -179,29 +179,3 @@
 	</div>
 </div>
 <!-- end .footer -->
-<script>
-(function(){
-  const KEY = 'site-theme';
-  const html = document.documentElement;
-  const sw = document.getElementById('modeSwitch');
-
-  // Start from saved value or system preference
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const saved = localStorage.getItem(KEY); // 'light' | 'dark' | null
-  const initial = saved || (prefersDark ? 'dark' : 'light');
-
-  applyTheme(initial);
-  if (sw) sw.checked = (initial === 'dark');
-
-  if (sw) sw.addEventListener('change', function(){
-    const v = sw.checked ? 'dark' : 'light';
-    localStorage.setItem(KEY, v);
-    applyTheme(v);
-  });
-
-  function applyTheme(v){
-    // With a 2-state slider we always set an explicit override
-    html.setAttribute('data-theme', v);
-  }
-})();
-</script>

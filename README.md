@@ -16,9 +16,9 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
 
 ## 📁 Structure
 - Jekyll: `_includes/`, `_layouts/`, `_posts/`, `_sass/`, `_config.yml`, `Gemfile`
-- Pages: `index.html`, `about.md`, `articles.md`, `audio.md`, `books.md`, `charts.md`, `tracts.md`, `recent.md`, `thank-you.md`, `404.html`
+- Pages: `index.html`, `about.md`, `articles.md`, `audio.md`, `books.md`, `charts.md`, `tracts.md`, `recent.md`, `privacy.md`, `404.html`
 - Search: `search.md`, `search.json`
-- Assets: `assets/` (site images, CSS, JS, lightbox only)
+- Assets: `assets/` (site images, CSS and JS only)
 - Large files (articles, audio, books, tracts) live on the Internet Archive item
   [gospel-from-gravel-hill-library](https://archive.org/details/gospel-from-gravel-hill-library).
   Posts link to them with `{{ site.archive_url }}/<folder>/<file>` (set in `_config.yml`).
@@ -27,6 +27,13 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
 ## ✍️ Editing Content
 - **Posts**: add to `_posts/` with standard Jekyll front matter.
 - **PDFs / MP3s / book pages**: upload to the Internet Archive item first (`ia upload gospel-from-gravel-hill-library ...`), then link with `{{ site.archive_url }}/tracts/Tract-Name.pdf`. Do not add them to `assets/`.
+- **Article and tract posts**: show the PDF with one line under the front matter:
+  `{% include pdf.html file="tracts/Tract-Name.pdf" %}` (path inside the Internet Archive item).
+  Phones get the cover and an "Open the PDF" button; desktops also see the PDF in the page.
+  For a PDF stored in another archive.org item use `{% include pdf.html url="https://archive.org/download/..." %}`.
+- **Audio page**: any post with `category: audio` is listed automatically. Titles containing
+  "Conference Audio" go under Conferences (newest first); everything else under Speakers (A to Z).
+- **Book pages**: links with `data-lightbox="book"` open in the built-in page viewer (`assets/js/book-viewer.js`).
 - **Sections**: update the respective `*.md` pages; many layouts live under `_layouts/` and `_includes/`.
 - **Search index**: if you modify collections, ensure `search.json` generation still includes desired fields.
 

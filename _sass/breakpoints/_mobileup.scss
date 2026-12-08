@@ -98,45 +98,58 @@ MENU STYLING
 	}
 }
 
+// Menu is hidden on phones until the menu button opens it (see assets/js/scripts.js).
+// Without JavaScript the menu simply stays open.
 .js .nav-collapse {
-	clip: rect(0 0 0 0);
-	max-height: 0;
+	display: none;
 	position: absolute;
-	display: block;
-	overflow: hidden;
-	zoom: 1;
-	clear: both;
+	top: 3em;
+	left: 0;
+	right: 0;
 	width: 100%;
+	clear: both;
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
 }
 
-.nav-collapse.opened {
-	max-height: 9999px;
+.js .nav-collapse.opened {
+	display: block;
 }
 
 .nav-toggle {
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-	-webkit-touch-callout: none;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	-o-user-select: none;
 	user-select: none;
 	float: right;
-	line-height: 2em;
-	margin-top: 0.5em;
-	background-color: $background-color;
-	border-radius: 4px;
-	padding: 0 0.5em;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: 0.1em 0.75rem 0 0;
+	padding: 0;
 	color: white;
-	text-decoration: none;
-	position: relative;
-	right: 2rem;
-	transition: all 0.2s ease-in-out;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
 
-	&:hover {
-		color: white;
-		background-color: color.adjust($background-color, $lightness: -10%);
+	&:hover,
+	&:focus-visible {
+		background-color: rgba(0, 0, 0, 0.25);
 	}
+
+	&:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+
+	svg {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+.js .nav-toggle {
+	display: inline-flex;
 }
 
 /***************

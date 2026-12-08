@@ -1,0 +1,57 @@
+{%- comment -%}
+  PDF viewer for articles and tracts.
+
+  Usage:  {% include pdf.html file="tracts/Tract-Zoo-Baby.pdf" %}
+          {% include pdf.html file="articles/Author/File.pdf" title="Optional title" %}
+          {% include pdf.html url="https://archive.org/download/other-item/File.pdf" %}
+
+  "file" is the path inside the Internet Archive item set by site.archive_url.
+  "url" is a full link to a PDF stored anywhere else (no cover is shown).
+
+  Phones and tablets cannot show a PDF inside a web page, so they get the
+  cover (page 1) and a large button that opens the PDF. Desktop computers
+  also get the PDF shown in the page.
+
+  The cover comes from the page images the Internet Archive makes for each
+  PDF. If an image is not there yet, the cover is hidden and only the
+  button shows.
+
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- if include.url -%}
+	{%- assign pdf_url = include.url -%}
+{%- else -%}
+	{%- assign pdf_url = site.archive_url | append: "/" | append: include.file -%}
+{%- endif -%}
+{%- assign pdf_title = include.title | default: page.title -%}
+{%- assign pdf_parts = include.file | split: "/" -%}
+{%- assign pdf_base = pdf_parts | last | replace: ".pdf", "" -%}
+{%- assign pdf_dir = pdf_parts | pop | join: "/" -%}
+{%- capture pdf_cover -%}{{ site.archive_url }}/{% if pdf_dir != "" %}{{ pdf_dir }}/{% endif %}{{ pdf_base }}_jp2.zip/{{ pdf_base }}_jp2%2F{{ pdf_base }}_0000.jp2&amp;ext=jpg{%- endcapture -%}
+<div class="pdf-viewer">
+	{%- if include.file %}
+	<a class="pdf-viewer__cover" href="{{ pdf_url }}" target="_blank" rel="noopener">
+		<img
+			src="{{ pdf_cover }}"
+			alt="Cover of {{ pdf_title | escape }}"
+			width="300"
+			loading="lazy"
+			onerror="this.parentNode.remove()"
+		>
+	</a>
+	{%- endif %}
+
+	<p class="pdf-viewer__actions">
+		<a class="button pdf-viewer__open" href="{{ pdf_url }}" target="_blank" rel="noopener">
+			📖 Open the PDF
+		</a>
+		<span class="pdf-viewer__hint">Opens in a new tab, where you can read, save or print it.</span>
+	</p>
+
+	<iframe
+		class="pdf-viewer__frame"
+		src="{{ pdf_url }}"
+		title="{{ pdf_title | escape }}"
+		loading="lazy"
+	></iframe>
+</div>

@@ -2,6 +2,20 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+	<!-- Set the light/dark theme and the "js" class before the page draws (prevents a flash) -->
+	<script>
+		(function () {
+			var html = document.documentElement;
+			html.className = html.className.replace(/\bno-js\b/, 'js');
+			var theme = null;
+			try { theme = localStorage.getItem('site-theme'); } catch (e) {}
+			if (theme !== 'light' && theme !== 'dark') {
+				theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			html.setAttribute('data-theme', theme);
+		})();
+	</script>
+
 	{%- assign meta_title = page.title | default: site.title -%}
 	{%- assign meta_description = page.description | default: site.description | strip_html | strip_newlines -%}
 	{%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
@@ -70,7 +84,6 @@
 
 	<!-- Styles -->
 	<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-	<link rel="stylesheet" href="{{ '/assets/lightbox/css/lightbox.min.css' | relative_url }}">
 
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
