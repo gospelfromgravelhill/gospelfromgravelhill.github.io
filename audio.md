@@ -22,6 +22,8 @@ description: "Gospel and ministry messages, listed by speaker and by conference 
   <a href="#speakers">Speakers</a> · <a href="#conferences">Conferences</a>
 </nav>
 
+<div class="audio-columns">
+
 <section class="audio-group" id="speakers" aria-labelledby="speakers-title">
   <h2 id="speakers-title">Speakers</h2>
   <ul class="post-list audio-list">
@@ -44,3 +46,5 @@ description: "Gospel and ministry messages, listed by speaker and by conference 
     {%- endfor %}
   </ul>
 </section>
+
+</div>
