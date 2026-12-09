@@ -413,6 +413,84 @@ html[data-theme="dark"] .post .featuredImage::before {
 
 
 /* =========================================================
+   Form fields (contact, search) in light and dark mode
+   ========================================================= */
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+	border: 1px solid transparent;
+	border-radius: 3px;
+	font: inherit;
+	line-height: 1.4;
+	height: auto;
+	padding: 0.5rem 0.6rem;
+}
+
+textarea {
+	resize: vertical;
+}
+
+html[data-theme="light"] {
+	input[type="text"],
+	input[type="email"],
+	input[type="search"],
+	textarea {
+		background: #e6e6e6;
+		color: #111;
+		border-color: #cfcfcf;
+	}
+}
+
+html[data-theme="dark"] {
+	input[type="text"],
+	input[type="email"],
+	input[type="search"],
+	textarea {
+		background: #1c1c1c;
+		color: #f0f0f0;
+		border-color: #444;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: #9a9a9a;
+	}
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+	border-color: $primary-color;
+	outline: 2px solid rgba(0, 0, 0, 0);
+	box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.35);
+}
+
+
+/* =========================================================
+   Header photo: bright beach in light mode, sunset in dark mode
+   ========================================================= */
+
+html[data-theme="light"] .header {
+	background-image: url("../img/touring-bright.jpg");
+
+	// Faint shadow so the white title and menu stay readable over the bright sky
+	h1.logo a,
+	.nav-collapse a {
+		text-shadow:
+			0 1px 3px rgba(0, 0, 0, 0.55),
+			0 0 10px rgba(0, 0, 0, 0.35);
+	}
+}
+
+html[data-theme="dark"] .header {
+	background-image: url("../img/touring.jpg");
+}
+
+
+/* =========================================================
    Section intro and Audio page
    ========================================================= */
 
@@ -442,6 +520,20 @@ html[data-theme="dark"] .post .featuredImage::before {
 
 .audio-list li {
 	margin-bottom: 0.35rem;
+}
+
+// Computers and tablets: Speakers on the left, Conferences on the right
+@media (min-width: 800px) {
+	.audio-columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem;
+		align-items: start;
+	}
+
+	.audio-jump {
+		display: none;
+	}
 }
 
 
@@ -519,7 +611,17 @@ a.button.pdf-viewer__open {
 
 /* =========================================================
    Contact form
+   One centred column on every screen size.
    ========================================================= */
+
+#contact .contactContent,
+#contact .contact-form {
+	float: none;
+	width: auto;
+	max-width: 640px;
+	margin-left: auto;
+	margin-right: auto;
+}
 
 .contact-form {
 	max-width: 640px;
