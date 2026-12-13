@@ -10,7 +10,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 01 - John Meekin - Introductions <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah01-Introductions-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -18,7 +18,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 02 - John Meekin - The Passover <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah02-The-Passover-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -26,7 +26,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 03 - John Meekin - Unleavened Bread <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah03-Unleavened-Bread-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -34,7 +34,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 04 - John Meekin - Firstfruits <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah04-Fristfruits-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -42,7 +42,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 05 - John Meekin - Pentecost <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah05-Pentecost-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -50,7 +50,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 06 - John Meekin - Trumpets <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah06-Trumpets-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -58,7 +58,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 07 - John Meekin - Day of Atonement <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah07-Day-of-Atonement-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -66,7 +66,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 08 - John Meekin - Tabernacles <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-12%20-%20Freetown%20Bible%20Readings%20-%20John%20Meekin%20-%20Feasts%20of%20Jehovah/Feasts-of-Jehovah08-Tabernacles-Opened-by-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

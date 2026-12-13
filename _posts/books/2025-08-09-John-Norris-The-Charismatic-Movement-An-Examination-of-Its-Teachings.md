@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "John Norris - The Charismatic Movement An Examination of Its Teachings"
+date: 2025-08-09 12:00:00
 category: books
 ---
 <div style="text-align: center;">

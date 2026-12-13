@@ -10,8 +10,8 @@ Currently this is the only file from this conference in my possession. <br>
 
 <p>
 🎵 David Petterson - Temptations <br>
-<audio controls>
-  <source src="https://dn721600.ca.archive.org/0/items/2017-gospel-conference-audio/2017-12%20-%20Newington%20Gospel%20Hall%20Fall%20Conference%20-%20David%20Petterson%20-%20Temptations.mp3" type="audio/mpeg">
+<audio controls preload="none">
+  <source src="https://archive.org/download/2017-gospel-conference-audio/2017-12%20-%20Newington%20Gospel%20Hall%20Fall%20Conference%20-%20David%20Petterson%20-%20Temptations.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>

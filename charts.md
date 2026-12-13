@@ -11,4 +11,4 @@ pagination:
   permalink: /charts/page:num/
 ---
 
-Charts related to Scripture or doctrine will be found here.
+Charts on Scripture and doctrine.

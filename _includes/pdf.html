@@ -12,9 +12,12 @@
   cover (page 1) and a large button that opens the PDF. Desktop computers
   also get the PDF shown in the page.
 
-  The cover comes from the page images the Internet Archive makes for each
-  PDF. If an image is not there yet, the cover is hidden and only the
-  button shows.
+  Cover: if a ready-made cover exists in assets/covers/ (same folder and
+  name as the PDF, ending in .jpg) it is used, which is fast. Otherwise
+  the cover comes from the page images the Internet Archive makes for
+  each PDF, which can take several seconds the first time. Make or
+  refresh the ready-made covers with tools/make-covers.ps1.
+  If no image can be found, the cover is hidden and only the button shows.
 
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
@@ -27,7 +30,13 @@
 {%- assign pdf_parts = include.file | split: "/" -%}
 {%- assign pdf_base = pdf_parts | last | replace: ".pdf", "" -%}
 {%- assign pdf_dir = pdf_parts | pop | join: "/" -%}
-{%- capture pdf_cover -%}{{ site.archive_url }}/{% if pdf_dir != "" %}{{ pdf_dir }}/{% endif %}{{ pdf_base }}_jp2.zip/{{ pdf_base }}_jp2%2F{{ pdf_base }}_0000.jp2&amp;ext=jpg{%- endcapture -%}
+{%- capture pdf_local_cover -%}/assets/covers/{% if pdf_dir != "" %}{{ pdf_dir }}/{% endif %}{{ pdf_base }}.jpg{%- endcapture -%}
+{%- assign pdf_local_match = site.static_files | where: "path", pdf_local_cover | first -%}
+{%- if pdf_local_match -%}
+	{%- assign pdf_cover = pdf_local_cover | relative_url -%}
+{%- else -%}
+	{%- capture pdf_cover -%}{{ site.archive_url }}/{% if pdf_dir != "" %}{{ pdf_dir }}/{% endif %}{{ pdf_base }}_jp2.zip/{{ pdf_base }}_jp2%2F{{ pdf_base }}_0000.jp2&amp;ext=jpg{%- endcapture -%}
+{%- endif -%}
 <div class="pdf-viewer">
 	{%- if include.file %}
 	<a class="pdf-viewer__cover" href="{{ pdf_url }}" target="_blank" rel="noopener">
@@ -35,6 +44,7 @@
 			src="{{ pdf_cover }}"
 			alt="Cover of {{ pdf_title | escape }}"
 			width="300"
+			height="465"
 			loading="lazy"
 			onerror="this.parentNode.remove()"
 		>

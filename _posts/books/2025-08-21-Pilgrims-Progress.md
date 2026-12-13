@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "John Bunyan - The Pilgrim’s Progress"
+date: 2025-08-21 09:00:00
 category: books
 ---
 <div style="text-align: center;">
@@ -44,7 +45,7 @@ Part One
   <option value="{{ site.archive_url }}/books/Pilgrims-Progress/21171-24.mp3">Author’s Farewell - 00:00:57</option>
 </select>
 <br><br>
-<audio id="audioPlayer" controls>
+<audio id="audioPlayer" controls preload="none">
   <source id="audioSource" src="{{ site.archive_url }}/books/Pilgrims-Progress/21171-01.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Norman Crawford - Assembly Truth"
+date: 2025-08-09 13:00:00
 category: books
 ---
 <div style="text-align: center;">

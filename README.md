@@ -31,6 +31,11 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
   `{% include pdf.html file="tracts/Tract-Name.pdf" %}` (path inside the Internet Archive item).
   Phones get the cover and an "Open the PDF" button; desktops also see the PDF in the page.
   For a PDF stored in another archive.org item use `{% include pdf.html url="https://archive.org/download/..." %}`.
+- **Tract covers**: after adding new tracts, run `powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1`
+  from the repo folder. It saves a small page-1 image for each new PDF in `assets/covers/` so tract pages show their
+  cover straight away (without it the cover comes from archive.org, which can take several seconds). Commit the new covers.
+- **Audio players**: write `<audio controls preload="none">` so nothing downloads until someone presses play.
+- **Previous / Next** on a post stay within the post's first category (tracts, articles, books, or the speaker).
 - **Audio page**: any post with `category: audio` is listed automatically. Titles containing
   "Conference Audio" go under Conferences (newest first); everything else under Speakers (A to Z).
 - **Book pages**: links with `data-lightbox="book"` open in the built-in page viewer (`assets/js/book-viewer.js`).

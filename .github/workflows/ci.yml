@@ -1,8 +1,8 @@
 name: CI
 
+# Checks that the site builds before a pull request is merged.
+# Pushes to main are built by the deploy workflow (pages.yml), so they aren't built twice.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 

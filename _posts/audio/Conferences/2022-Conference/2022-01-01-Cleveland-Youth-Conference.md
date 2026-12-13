@@ -14,35 +14,35 @@ category: 2022conference
 
 <p>
 🎵 Part 001 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022%20-%20Cleveland%20Youth%20Conference/CYC2022%20Part1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 Part 002 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022%20-%20Cleveland%20Youth%20Conference/CYC2022%20Part2.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 Part 003 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022%20-%20Cleveland%20Youth%20Conference/CYC2022%20Part3.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 Part 004 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022%20-%20Cleveland%20Youth%20Conference/CYC2022%20Part4.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 Part 005 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022%20-%20Cleveland%20Youth%20Conference/CYC2022%20Part5.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

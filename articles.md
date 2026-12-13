@@ -11,4 +11,4 @@ pagination:
   permalink: /articles/page:num/
 ---
 
-Articles will be listed here.
+Gospel messages, devotionals and Bible studies to read online, print or share. Each article opens as a PDF.

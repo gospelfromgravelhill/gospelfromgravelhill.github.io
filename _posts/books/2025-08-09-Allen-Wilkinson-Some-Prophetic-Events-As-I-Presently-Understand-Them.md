@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Allen Wilkinson - Some Prophetic Events As I Presently Understand Them"
+date: 2025-08-09 09:00:00
 category: books
 ---
 <div style="text-align: center;">

@@ -100,9 +100,9 @@ PLATFORMS
 
 DEPENDENCIES
   http_parser.rb (= 0.8.0)
-  jekyll (~> 4.3)
-  jekyll-paginate-v2
-  jekyll-sitemap
+  jekyll (~> 4.4)
+  jekyll-paginate-v2 (~> 3.0)
+  jekyll-sitemap (~> 1.4)
   support-for
   webrick (~> 1.7)
 

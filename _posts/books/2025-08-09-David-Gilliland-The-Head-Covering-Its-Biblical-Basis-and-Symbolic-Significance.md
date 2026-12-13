@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "David Gilliland - The Head Covering: Its Biblical Basis and Symbolic Significance"
+date: 2025-08-09 10:00:00
 category: books
 ---
 <div style="text-align: center;">

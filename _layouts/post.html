@@ -2,6 +2,17 @@
 layout: default
 ---
 
+{%- comment -%}
+  Post layout.
+  - The line under the title shows the date, then what kind of post it is:
+    "PDF" for articles/tracts shown with the PDF viewer, "Audio · N messages"
+    for audio pages, or a reading time for posts with real text.
+  - Previous / Next stay in the same section (the post's first category),
+    so a tract leads to the next tract, a speaker's message to that
+    speaker's next message, and so on. Redirect posts are skipped.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+
 <article class="post">
 
   {%- if page.image -%}
@@ -16,59 +27,87 @@ layout: default
   <header>
     <h1 class="postTitle">{{ page.title }}</h1>
 
-    {%- assign word_count = page.content | number_of_words -%}
-    {%- assign reading_minutes = word_count | divided_by: 180 -%}
-
-    {%- if reading_minutes < 1 -%}
-      {%- assign reading_minutes = 1 -%}
-    {%- endif -%}
+    {%- assign plain_text = content | strip_html -%}
+    {%- assign word_count = plain_text | number_of_words -%}
+    {%- assign audio_count = content | split: "<audio" | size | minus: 1 -%}
 
     <p class="meta">
-      {{ page.date | date: "%B %-d, %Y at %H:%M" }}
-      |
-      <span class="time">{{ reading_minutes }}</span>
-      {% if reading_minutes == 1 %}Minute{% else %}Minutes{% endif %} Read
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if audio_count > 0 %}
+        <span class="meta__sep" aria-hidden="true">·</span>
+        Audio{% if audio_count > 1 %} · {{ audio_count }} messages{% endif %}
+      {%- elsif content contains "pdf-viewer" %}
+        <span class="meta__sep" aria-hidden="true">·</span>
+        PDF
+      {%- elsif word_count >= 150 %}
+        {%- assign reading_minutes = word_count | divided_by: 200 -%}
+        {%- if reading_minutes < 1 -%}{%- assign reading_minutes = 1 -%}{%- endif %}
+        <span class="meta__sep" aria-hidden="true">·</span>
+        {{ reading_minutes }} min read
+      {%- endif %}
     </p>
   </header>
 
   {{ content }}
 
+  {%- comment -%} Previous / Next within the same section {%- endcomment -%}
+  {%- assign section = page.categories | first -%}
+  {%- assign nav_prev = nil -%}
+  {%- assign nav_next = nil -%}
+
+  {%- if section -%}
+    {%- assign siblings = site.categories[section] | where_exp: "p", "p.layout != 'redirect'" -%}
+    {%- for p in siblings -%}
+      {%- if p.url == page.url -%}
+        {%- assign newer_index = forloop.index0 | minus: 1 -%}
+        {%- assign older_index = forloop.index0 | plus: 1 -%}
+        {%- if newer_index >= 0 -%}{%- assign nav_next = siblings[newer_index] -%}{%- endif -%}
+        {%- assign nav_prev = siblings[older_index] -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if nav_prev or nav_next %}
   <!-- POST NAVIGATION -->
-  <footer class="postNav clearfix">
+  <nav class="postNav clearfix" aria-label="More in this section">
 
-    {%- if page.previous.url -%}
+    {%- if nav_prev %}
     <a
-      class="prev{% if page.previous.image %} image{% endif %}"
-      href="{{ page.previous.url | relative_url }}"
+      class="prev{% if nav_prev.image %} image{% endif %}"
+      href="{{ nav_prev.url | relative_url }}"
+      rel="prev"
     >
-      <span>&laquo;&nbsp;{{ page.previous.title }}</span>
+      <span>&laquo;&nbsp;{{ nav_prev.title }}</span>
 
-      {%- if page.previous.image -%}
+      {%- if nav_prev.image -%}
       <img
-        src="{{ '/assets/img/' | append: page.previous.image | relative_url }}"
-        alt="{{ page.previous.title | escape }}"
+        src="{{ '/assets/img/' | append: nav_prev.image | relative_url }}"
+        alt="{{ nav_prev.title | escape }}"
       >
       {%- endif -%}
     </a>
     {%- endif -%}
 
-    {%- if page.next.url -%}
+    {%- if nav_next %}
     <a
-      class="next{% if page.next.image %} image{% endif %}"
-      href="{{ page.next.url | relative_url }}"
+      class="next{% if nav_next.image %} image{% endif %}"
+      href="{{ nav_next.url | relative_url }}"
+      rel="next"
     >
-      <span>{{ page.next.title }}&nbsp;&raquo;</span>
+      <span>{{ nav_next.title }}&nbsp;&raquo;</span>
 
-      {%- if page.next.image -%}
+      {%- if nav_next.image -%}
       <img
-        src="{{ '/assets/img/' | append: page.next.image | relative_url }}"
-        alt="{{ page.next.title | escape }}"
+        src="{{ '/assets/img/' | append: nav_next.image | relative_url }}"
+        alt="{{ nav_next.title | escape }}"
       >
       {%- endif -%}
     </a>
-    {%- endif -%}
+    {%- endif %}
 
-  </footer>
+  </nav>
+  {%- endif %}
 
 </article>
 

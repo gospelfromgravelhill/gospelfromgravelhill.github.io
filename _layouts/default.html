@@ -5,9 +5,11 @@
 
 <body>
 
+	<a class="skip-link" href="#main">Skip to content</a>
+
 	{%- include header.html -%}
 
-	<main class="content">
+	<main class="content" id="main" tabindex="-1">
 		<div class="container">
 			{{ content }}
 		</div>

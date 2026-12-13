@@ -18,49 +18,49 @@ The Ministry Meeting from the opening  Night of 2024-08-30 by David Gilliland wa
 
 <p>
 🎵 001 - Ministry - Marcus Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20001%20-%20Ministry%20-%20Marcus%20Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 002 - Ministry - Peter Ramsay <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20002%20-%20Ministry%20-%20Peter%20Ramsay.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 003 - Bible Teaching - David Gilliland <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20003%20-%20Bible%20Teaching%20-%20David%20Gilliland.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 004 - Ministry - Marcus Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20004%20-%20Ministry%20-%20Marcus%20Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 005 - Ministry - David Gilliland <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20005%20-%20Ministry%20-%20David%20Gilliland.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 006 - Gospel - Peter Ramsay <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20006%20-%20Gospel%20-%20Peter%20Ramsay.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 007 - Gospel - Marvin Derksen <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-08-31%20-%20St.%20John%27s%20Conference%20-%20007%20-%20Gospel%20-%20Marvin%20Derksen.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -70,56 +70,56 @@ The Ministry Meeting from the opening  Night of 2024-08-30 by David Gilliland wa
 
 <p>
 🎵 001 - Remembrance Meeting - Peter Ramsay <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20001%20-%20Remembrance%20Meeting%20-%20Peter%20Ramsay.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 002 - Ministry - David Gilliland <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20002%20-%20Ministry%20-%20David%20Gilliland.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 003 - Ministry - Marvin Derksen <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20003%20-%20Ministry%20-%20Marvin%20Derksen.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 004 - Ministry - Marcus Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20004%20-%20Ministry%20-%20Marcus%20Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 005 - Ministry - Peter Ramsay <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20005%20-%20Ministry%20-%20Peter%20Ramsay.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 006 - Ministry - David Gilliland <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20006%20-%20Ministry%20-%20David%20Gilliland.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 007 - Gospel - Marcus Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20007%20-%20Gospel%20-%20Marcus%20Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 008 - Gospel - David Gilliland <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2024-gospel-conference-audio/2024-08-31%20-%20St.%20John%27s%20Conference/2024-09-01%20-%20St.%20John%27s%20Conference%20-%20008%20-%20Gospel%20-%20David%20Gilliland.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

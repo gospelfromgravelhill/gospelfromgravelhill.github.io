@@ -90,7 +90,7 @@ category: jashleymilne
   <option value="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%201/1-80%20In%20Loving%20Kindness%20Jesus%20Came.mp3">1-80 In Loving Kindness Jesus Came</option>
 </select>
 
-<audio id="audioPlayer" controls>
+<audio id="audioPlayer" controls preload="none">
   <source id="audioSource" src="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%201/1-01%20A%20Ruler%20Once%20Came%20To%20Jesus%20By%20N.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

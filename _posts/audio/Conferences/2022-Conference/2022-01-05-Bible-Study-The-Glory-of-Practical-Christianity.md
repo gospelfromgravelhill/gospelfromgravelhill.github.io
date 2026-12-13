@@ -16,7 +16,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 The Saviour in glory (1 Tim 3:16) – John Meekin <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR01-The-Saviour-in-Glory-John-Meekin-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -29,7 +29,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 The Spirit of glory (1 Pt 4:14) – Scott MacLeod <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR02-The-Spirit-of-Glory-Scott-MacLeod-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -42,7 +42,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 Secured for glory (Rm 8:30) – Brody Thibodeau <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR03-Secured-for-Glory-Brody-Thibodeau-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -50,7 +50,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 Sanctified for glory (Jn 17:19-21) – John Meekin <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR04-Sanctified-for-Glory-John-Meekin-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -63,7 +63,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 Suffering and glory (Rm 8:18) – Scott MacLeod <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR05-Suffering-and-Glory-Scott-MacLeod-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -76,7 +76,7 @@ This was a series of Bible studies that took place over the winter months of 202
 
 <p>
 🎵 Sustained for glory (1 Pt 5:10) – Brody Thibodeau <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-01%20-%20Bible%20Study%20-%20The%20Glory%20of%20Practical%20Christianity/BR06-Sustained-for-Glory-Brody-Thibodeau-Winter-BR-2022.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

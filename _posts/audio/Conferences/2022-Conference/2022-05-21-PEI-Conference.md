@@ -18,14 +18,14 @@ Brody Thibodeau (Campbellton, PE) <br>
 
 <p>
 🎵 PEI Virtual Bible Conference - Session 1 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-05-21%20-%20PEI%20Conference%20%28Virtual%29/PEI%20Virtual%20Bible%20Conference%20-%20Session%201%20%28720p_30fps_H264-128kbit_AAC%29.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 PEI Virtual Bible Conference - Session 2 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2022-gospel-conference-audio/2022-05-21%20-%20PEI%20Conference%20%28Virtual%29/PEI%20Virtual%20Bible%20Conference%20-%20Session%202%20%28720p_30fps_H264-128kbit_AAC%29.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

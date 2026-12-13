@@ -13,42 +13,42 @@ category: 2023conference
 
 <p>
 🎵 CYC2023 Part1 M Knox <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part1%20M%20Knox-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 CYC2023 Part2 M Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part2%20M%20Cain-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 CYC2023 Part3 M Knox <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part%203%20M%20Knox-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 CYC2023 Part4 M Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part%204%20M%20Cain-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 CYC2023 Part5 M Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part5%20M%20Cain-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>
 <p>
 🎵 CYC2023 Part6 M Knox <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2023-gospel-conference-audio/2023%20-%20Cleveland%20Youth%20Conference/CYC2023%20Part6%20M%20Knox-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

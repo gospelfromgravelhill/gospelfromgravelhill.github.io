@@ -14,9 +14,10 @@ layout: default
       {% if post.date %}
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
       {% endif %}
-      {% if post.excerpt %}
-        <p>{{ post.excerpt | strip_html | truncate: 160 }}</p>
-      {% endif %}
+      {%- capture post_summary -%}{% include summary.html post=post %}{%- endcapture -%}
+      {%- if post_summary != "" %}
+        <p>{{ post_summary | truncate: 160 }}</p>
+      {%- endif %}
     </li>
   {% endfor %}
 </ul>

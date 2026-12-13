@@ -266,7 +266,8 @@ FOOTER STYLES
 DARK THEME STYLING
 ***************/
 
-@media (prefers-color-scheme: dark) {
+// Dark theme (follows the Light/Dark switch, see _includes/head.html)
+html[data-theme="dark"] {
 	body {
 		background-color: black;
 		color: white;
