@@ -6,6 +6,12 @@ layout: default
   <h1 class="post-title">{{ page.title }}</h1>
 </header>
 
+{%- if content != "" %}
+<div class="section-intro">
+  {{ content }}
+</div>
+{%- endif %}
+
 <div class="post-content">
   <ul class="post-list">
 
@@ -35,8 +41,9 @@ layout: default
               {{ item.date | date: "%B %-d, %Y" }}
             </time>
           {%- endif -%}
-          {%- if item.excerpt -%}
-            <p>{{ item.excerpt | strip_html | truncate: 150 }}</p>
+          {%- capture item_summary -%}{% include summary.html post=item %}{%- endcapture -%}
+          {%- if item_summary != "" -%}
+            <p>{{ item_summary | truncate: 150 }}</p>
           {%- endif -%}
         {%- endunless -%}
 

@@ -11,7 +11,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 01a - Murray McCandless - Bible Reading <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash01a-Bible-Reading-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -19,7 +19,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 01b - Murray McCandless <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash01b-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -27,7 +27,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 02 - Brodie Thidodeau <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash02-Brodie-Thidodeau.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -35,7 +35,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 03 - John Procopio <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash03-John-Procopio.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -43,7 +43,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 04 - David Swan <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash04-David-Swan.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -51,7 +51,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 05 - Walter Gustafson <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash05-Walter-Gustafson.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -59,7 +59,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 06 - Bill Lavery <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash06-Bill-Lavery.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -67,7 +67,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 07 - Howard Barnes <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash07-Howard-Barnes.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -75,7 +75,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 08 - Murray McCandless <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash08-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -83,7 +83,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 09 - David Hunt <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash09-David-Hunt.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -91,7 +91,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 10 - Matt Cain - Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash10-Gospel-Matt-Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -99,7 +99,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 11 - Broady Thibodeau - Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash11-Gospel-Broady-Thibodeau.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -107,7 +107,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 12 - Howard Barnes - Bible Reading <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash12-Bible-Reading-Howard-Barnes.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -115,7 +115,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 13 - Bill Lavery <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash13-Bill-Lavery.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -123,7 +123,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 14 - Murray McCandless <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash14-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -131,7 +131,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 15 - Howard Barnes <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash15-Howard-Barnes.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -139,7 +139,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 16 - Matt Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash16-Matt-Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -147,7 +147,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 17 - Walter Gustafson <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash17-Walter-Gustafson.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -155,7 +155,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 18 - Rogert McILwaine <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash18-Rogert-McILwaine.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -163,7 +163,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 19 - Joe Potter - Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash19-Gospel-Joe-Potter.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -171,7 +171,7 @@ These Audio files were created and edited by the [Pugwash Junction Conference](h
 
 <p>
 🎵 20 - John Procopio - Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-06%20-%20Pugwash%20Junction%20Conference/2014-Pugwash20-Gospel-John-Procopio.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

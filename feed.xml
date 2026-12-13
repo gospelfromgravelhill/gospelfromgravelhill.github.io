@@ -23,10 +23,11 @@ layout: null
 			<item>
 				<title>{{ post.title | xml_escape }}</title>
 
-				{%- if post.excerpt -%}
-				<description>{{ post.excerpt | strip_html | xml_escape }}</description>
+				{%- capture post_summary -%}{% include summary.html post=post %}{%- endcapture -%}
+				{%- if post_summary != "" -%}
+				<description>{{ post_summary | xml_escape }}</description>
 				{%- else -%}
-				<description>{{ post.content | strip_html | truncatewords: 75 | xml_escape }}</description>
+				<description>{{ post.title | xml_escape }}</description>
 				{%- endif -%}
 
 				<pubDate>{{ post.date | date_to_rfc822 }}</pubDate>

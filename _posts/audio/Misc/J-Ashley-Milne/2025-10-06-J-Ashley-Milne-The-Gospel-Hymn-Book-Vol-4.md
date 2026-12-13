@@ -92,7 +92,7 @@ category: jashleymilne
   <option value="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%204/4-82%20My%20Hope%20Is%20Built%20On%20Nothing%20L%201.mp3">4-82 My Hope Is Built On Nothing L 1</option>
 </select>
 
-<audio id="audioPlayer" controls>
+<audio id="audioPlayer" controls preload="none">
   <source id="audioSource" src="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%204/4-01%20A%20Debtor%20To%20Mercy%20Alone%201.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

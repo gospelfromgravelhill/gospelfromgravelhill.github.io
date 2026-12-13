@@ -14,7 +14,8 @@ permalink: /search.json
 			"title": {{ item.title | strip_newlines | jsonify }},
 			"url": {{ item.url | relative_url | jsonify }},
 			"date": {{ item.date | date: "%Y-%m-%d" | jsonify }},
-			"excerpt": {{ item.excerpt | default: "" | strip_html | normalize_whitespace | strip_newlines | jsonify }},
+			{%- capture item_summary -%}{% include summary.html post=item %}{%- endcapture %}
+			"excerpt": {{ item_summary | strip_newlines | jsonify }},
 			"content": {{ item.content | strip_html | normalize_whitespace | strip_newlines | truncate: 10000 | jsonify }},
 			"type": {% if item.collection == "posts" or item.path contains "_posts/" %}"post"{% else %}"page"{% endif %}
 		}

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Plain-text summary of a post for lists, search and the feed.
+  Usage: {% capture s %}{% include summary.html post=item %}{% endcapture %}
+  Uses the post's "description:" if it has one. Otherwise its first paragraph,
+  except for PDF posts, whose first paragraph is only the "Open the PDF" button.
+{%- endcomment -%}
+{%- assign summary_post = include.post -%}
+{%- if summary_post.description -%}
+{{ summary_post.description | strip_html | normalize_whitespace }}
+{%- elsif summary_post.content contains "pdf-viewer" -%}
+{%- else -%}
+{{ summary_post.excerpt | strip_html | normalize_whitespace }}
+{%- endif -%}

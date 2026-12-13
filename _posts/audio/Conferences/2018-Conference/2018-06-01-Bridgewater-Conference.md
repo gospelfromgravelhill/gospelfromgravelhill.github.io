@@ -10,7 +10,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 01 - Murray McCandless <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/01BridgeWater2018-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -18,7 +18,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 02 - John Meekin <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/02BridgeWater2018-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -26,7 +26,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 03 - Wesley Martin <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/03BridgeWater2018-Wesley-Martin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -34,7 +34,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 04 - Matt Cain <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/04BridgeWater2018-Matt-Cain.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -42,7 +42,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 05 - Joe Potter <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/05BridgeWater2018-Joe-Potter.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -50,7 +50,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 06 - Gerard Roy <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/06BridgeWater2018-Gerard-Roy.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -58,7 +58,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 07 - John Procopio <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/07BridgeWater2018-John-Procopio.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -66,7 +66,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 08 - Gerard Roy - Sat Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/08BridgeWater2018-Sat-Gospel-Gerard-Roy.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -74,7 +74,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 09 - John Procopio - Sat Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/09BridgeWater2018-Sat-Gospel-John-Procopio.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -82,7 +82,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 10 - Wesley Martin - Sunday Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/10BridgeWater2018-Sunday-Gospel-Wesley-Martin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -90,7 +90,7 @@ These Audio files were created and edited by the [Nineveh Gospel Hall](https://s
 
 <p>
 🎵 11 - Murray McCandless - Sunday Gospel <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2018-gospel-conference-audio/2018-06%20-%20Bridgewater%20Conference/11BridgeWater2018-Sunday-Gospel-Murray-McCandless.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

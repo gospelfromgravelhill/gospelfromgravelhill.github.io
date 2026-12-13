@@ -11,7 +11,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Jan 9th – Salvation: Our forgiveness; the position we experience (Opened by John Meekin) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Reading-Series-Salvation-Night-1-1.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -24,7 +24,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Jan 23rd – Baptism: Our furtherance; the profession we exhibit (Opened by Scott MacLeod) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Reading-Series-Baptism-Night-2.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -37,7 +37,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Feb 6th – Doctrine: Our foundation; the principles we espouse (Opened by Brody Thibodeau) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Reading-Series-Doctrine-Night-3.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -50,7 +50,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Feb 20th Assembly Fellowship: Our fellowship; the participation we enjoy (Opened by John Meekin) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Reading-Series-Assembly-Fellowship-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -63,7 +63,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Mar 6th – The Lord’s Supper: Our function; the proclamation we express (Opened by Scott MacLeod) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Readings-Series-The-Lords-Supper-2.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -76,7 +76,7 @@ In light of this need, the Christians that meet at the Pope Road Gospel Hall in 
 
 <p>
 🎵 Mar 20th – The Prayer Meeting: Our focus; the pursuit in which we’re engaged (Opened by Brody Thibodeau) <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2021-gospel-conference-audio/2021-01-%20Winter%20Bible%20Readings%20-%20Revisiting%20the%20Basics/Winter-Bible-Reading-Series-The-Prayer-Meeting.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

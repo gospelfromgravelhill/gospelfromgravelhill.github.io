@@ -10,7 +10,7 @@ category: 2014conference
 
 <p>
 🎵 01 - David Vallance - Fellowship <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-04%20-%20Easter%20Conference/2014-04-17%20-%20David%20Vallance%20-%20Fellowship.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -18,7 +18,7 @@ category: 2014conference
 
 <p>
 🎵 02 - David Vallance - Matthew18v20 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-04%20-%20Easter%20Conference/2014-04-19%20-%20David%20Vallance%20-%20Matthew18v20.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -26,7 +26,7 @@ category: 2014conference
 
 <p>
 🎵 03 - David Vallance - Singing &amp; Music Examined <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-04%20-%20Easter%20Conference/2014-04-20%20-%20David%20Vallance%20-%20Singing%20%26%20Music%20Examined.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -34,7 +34,7 @@ category: 2014conference
 
 <p>
 🎵 04 - David Vallance - Christian Liberty <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-04%20-%20Easter%20Conference/2014-04-21%20-%20David%20Vallance%20-%20Christian%20Liberty.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -42,7 +42,7 @@ category: 2014conference
 
 <p>
 🎵 05 - David Vallance - Contending of the Faith <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2014-gospel-conference-audio/2014-04%20-%20Easter%20Conference/2014-04-21%20-%20David%20Vallance%20-%20Contending%20of%20the%20Faith.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

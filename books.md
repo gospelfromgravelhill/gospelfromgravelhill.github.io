@@ -11,4 +11,4 @@ pagination:
   permalink: /books/page:num/
 ---
 
-Christian booklets and longer writings will appear here.
+Books on the gospel and assembly truth. Read them page by page here, or open the full PDF to read, save or print.

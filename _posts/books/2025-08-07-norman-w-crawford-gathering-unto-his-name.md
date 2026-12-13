@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Norman W. Crawford - Gathering Unto His Name"
+date: 2025-08-07 09:00:00
 category: books
 ---
 <div style="text-align: center;">

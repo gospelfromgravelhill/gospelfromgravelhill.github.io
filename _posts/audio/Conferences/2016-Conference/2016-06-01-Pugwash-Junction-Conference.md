@@ -11,7 +11,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 01 - Murray M - Comfort <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/01Pugwash2016-MurrayM-Comfort.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -19,7 +19,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 02 - Scott M - Service God after Due Order <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/02Pugwash2016-ScottM-Service-God-after-Due-Order.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -27,7 +27,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 03 - Brody T - Seat of the Unlearned <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/03Pugwash2016-BrodyT-Seat-of-the-Unlearned.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -35,7 +35,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 04 - James M - The Flock the Shepherd <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/04Pugwash2016-JamesM-The-Flock-the-Shepherd.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -43,7 +43,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 05 - Joe Potter - Hannahs <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/05Pugwash2016-JoePotter-Hannahs.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -51,7 +51,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 06 - Murray M - Isaac the Famine <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/06Pugwash2016-MurrayM-Isaac-the-Famine.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -59,7 +59,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 07 - David H - Doctrine My Life <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/07Pugwash2016-DavidH-Doctrine-My-Life.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -67,7 +67,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 08 - Joe Potter - Gospel - We Must Be Saved <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/08Pugwash2016-JoePotter-Gospel-We-Must-Be-Saved.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -75,7 +75,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 09 - Matthew C - Gospel - The New Covenant <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/09Pugwash2016-MatthewC-Gospel-The-New-Covenant.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -83,7 +83,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 10 - David H - Bible Reading - 1 Cor 15 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/10Pugwash2016-Bible-Reading-DavidH-1Cor15.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -91,7 +91,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 11 - Murray M - Guarding the Person of Christ <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/11Pugwash2016-MurrayM-Guarding-the-Person-of-Christ.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -99,7 +99,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 12 - Brody T - The Lords Supper <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/12Pugwash2016-BrodyT-The-Lords-Supper.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -107,7 +107,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 13 - Matthew C - Christ Our High Priest <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/13Pugwash2016-MatthewC-Christ-Our-High-Priest.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -115,7 +115,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 14 - Alan M - Animals of Psa 22 <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/14Pugwash2016-AlanM-Animals-of-Psa22.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -123,7 +123,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 15 - Scott M - God Giving Gifts <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/15Pugwash2016-ScottM-God-Giving-Gifts.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -131,7 +131,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 16 - Paul Potter - Two on the Road <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/16Pugwash2016-PaulPotter-Two-on-the-Road.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -139,7 +139,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 17 - Alan M - Gospel - How I got Saved <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/17Pugwash2016-AlanM-Gospel-How-I-got-Saved.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -147,7 +147,7 @@ These Audio files were created and edited by the [Pugwash Junction Gospel Hall](
 
 <p>
 🎵 18 - Brody T - Gospel - The Resurrection Hope or Judgement <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-06%20-%20Pugwash%20Junction%20Conference/18Pugwash2016-BrodyT-Gospel-The-Resurrection-Hope-or-Judgement.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

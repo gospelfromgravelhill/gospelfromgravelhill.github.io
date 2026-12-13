@@ -23,6 +23,14 @@ baseurl: ""
 
 # Jekyll settings
 permalink: /:year/:month/:day/:title/
+
+# Repo-only files that should not be published on the website
+# (folders starting with _ such as _site-snippets are never published)
+exclude:
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
 markdown: kramdown
 theme: null
 

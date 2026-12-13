@@ -10,7 +10,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 01 - John Meekin - Ephesus <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/01Summerside2016BR-Ephesus-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -18,7 +18,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 02 - John Meekin - Smyrna <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/02Summerside2016BR-Smyrna-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -26,7 +26,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 03 - John Meekin - Pergamos <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/03Summerside2016BR-Pergamos-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -34,7 +34,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 04 - John Meekin - Thyatria <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/04Summerside2016BR-Thyatria-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -42,7 +42,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 05 - John Meekin - Sardis <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/05Summerside2016BR-Sardis-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -50,7 +50,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 06 - John Meekin - Philadelphia <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/06Summerside2016BR-Philadelphia-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
@@ -58,7 +58,7 @@ These Audio files were created and edited by the [Pope Road Gospel Hall](https:/
 
 <p>
 🎵 07 - John Meekin - Laodicea <br>
-<audio controls>
+<audio controls preload="none">
   <source src="https://archive.org/download/2016-gospel-conference-audio/2016-12%20-%20Summerside%20Fall%20Bible%20Readings%20-%207%20Churches%20of%20Asia/07Summerside2016BR-Laodicea-John-Meekin.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>

@@ -11,6 +11,4 @@ pagination:
   permalink: /tracts/page:num/
 ---
 
-Gospel tracts and printable resources will appear here.
-
-
+Gospel tracts to read, print and hand out. Open any tract to read it on screen, or print copies to give away.

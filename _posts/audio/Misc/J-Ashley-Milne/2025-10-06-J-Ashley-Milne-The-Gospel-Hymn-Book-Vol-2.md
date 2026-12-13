@@ -90,7 +90,7 @@ category: jashleymilne
   <option value="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%202/2-80%20Sinner%2C%20Turn%20And%20Come%20To%20Jesus.mp3">2-80 Sinner, Turn And Come To Jesus</option>
 </select>
 
-<audio id="audioPlayer" controls>
+<audio id="audioPlayer" controls preload="none">
   <source id="audioSource" src="https://archive.org/download/j-ashley-milne-the-gospel-hymn-book/J.%20Ashley%20Milne%20-%20The%20Gospel%20Hymn%20Book%20Vol%202/2-01%20In%20Tenderness%20He%20Sought%20Me.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
