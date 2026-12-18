@@ -70,7 +70,7 @@ layout: default
 
   {%- if nav_prev or nav_next %}
   <!-- POST NAVIGATION -->
-  <nav class="postNav clearfix" aria-label="More in this section">
+  <nav class="postNav" aria-label="More in this section">
 
     {%- if nav_prev %}
     <a
@@ -78,7 +78,8 @@ layout: default
       href="{{ nav_prev.url | relative_url }}"
       rel="prev"
     >
-      <span>&laquo;&nbsp;{{ nav_prev.title }}</span>
+      <span class="postNav__label">&laquo; Previous</span>
+      <span class="postNav__title">{{ nav_prev.title }}</span>
 
       {%- if nav_prev.image -%}
       <img
@@ -95,7 +96,8 @@ layout: default
       href="{{ nav_next.url | relative_url }}"
       rel="next"
     >
-      <span>{{ nav_next.title }}&nbsp;&raquo;</span>
+      <span class="postNav__label">Next &raquo;</span>
+      <span class="postNav__title">{{ nav_next.title }}</span>
 
       {%- if nav_next.image -%}
       <img
