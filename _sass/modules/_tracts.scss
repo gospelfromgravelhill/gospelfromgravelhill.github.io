@@ -1,0 +1,315 @@
+@use "sass:color";
+@use "../config" as *;
+
+/* =========================================================
+   Gospel Tract Library (/tracts/) and tract page extras
+   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+   ========================================================= */
+
+/* ---------- Search and filters ---------- */
+
+.tract-tools {
+	margin: 0 0 1rem;
+	padding: 0.9rem;
+	border: 1px solid rgba(127, 127, 127, 0.3);
+	border-radius: 8px;
+	font-family: $sans-serif;
+
+	&[hidden] {
+		display: none;
+	}
+
+	input[type="search"],
+	select {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		font-size: 1rem;
+		box-sizing: border-box;
+	}
+
+	select {
+		padding: 0.45rem 0.5rem;
+		border-radius: 3px;
+		border: 1px solid rgba(127, 127, 127, 0.45);
+		background-color: transparent;
+		color: inherit;
+	}
+}
+
+html[data-theme="dark"] .tract-tools select option {
+	background: #1c1c1c;
+	color: #f0f0f0;
+}
+
+.tract-tools__label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.tract-tools__row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6rem;
+	margin-top: 0.7rem;
+	align-items: end;
+}
+
+.tract-tools__clear {
+	padding: 0.5rem 0.9rem;
+	font: inherit;
+	font-size: 0.95rem;
+	color: inherit;
+	background: transparent;
+	border: 1px solid rgba(127, 127, 127, 0.45);
+	border-radius: 4px;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		border-color: $primary-color;
+	}
+}
+
+@media (min-width: 800px) {
+	.tract-tools__row {
+		grid-template-columns: 1fr 1fr 1fr auto;
+	}
+}
+
+.tract-count {
+	margin: 0 0 1rem;
+	font-family: $sans-serif;
+	font-size: 0.9rem;
+	opacity: 0.75;
+}
+
+/* ---------- Grid of tracts ---------- */
+
+.tract-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem 0.9rem;
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+
+	@media (min-width: 560px) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	@media (min-width: 800px) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	@media (min-width: 1200px) {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}
+
+.tract-card {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+
+	&::before {
+		content: none;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.tract-card__link {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	text-decoration: none;
+	color: inherit;
+
+	&:hover .tract-card__title,
+	&:focus-visible .tract-card__title {
+		text-decoration: underline;
+	}
+
+	&:hover .tract-card__cover img {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+	}
+}
+
+.tract-card__cover {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 300 / 465;
+	overflow: hidden;
+	border-radius: 4px;
+	background: rgba(127, 127, 127, 0.15);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		object-fit: contain;
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+}
+
+.tract-card__title {
+	font-family: $sans-serif;
+	font-weight: 700;
+	font-size: 0.95rem;
+	line-height: 1.3;
+	color: $primary-color;
+}
+
+.tract-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem;
+	margin: 0.35rem 0 0;
+	font-family: $sans-serif;
+	font-size: 0.8rem;
+	line-height: 1.2;
+}
+
+.tract-card__pdf {
+	margin-left: auto;
+	padding: 0.15rem 0.45rem;
+	border: 1px solid rgba(127, 127, 127, 0.45);
+	border-radius: 3px;
+	text-decoration: none;
+	font-weight: 700;
+
+	&:hover,
+	&:focus-visible {
+		border-color: $primary-color;
+	}
+}
+
+.tract-tag {
+	display: inline-block;
+	padding: 0.15rem 0.45rem;
+	border-radius: 999px;
+	background: rgba(46, 139, 87, 0.15);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.tract-empty {
+	padding: 1.5rem;
+	text-align: center;
+	border: 1px dashed rgba(127, 127, 127, 0.45);
+	border-radius: 8px;
+
+	&[hidden] {
+		display: none;
+	}
+
+	button {
+		padding: 0;
+		font: inherit;
+		color: $primary-color;
+		text-decoration: underline;
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tract-card__cover img {
+		transition: none;
+	}
+
+	.tract-card__link:hover .tract-card__cover img {
+		transform: none;
+	}
+}
+
+/* ---------- Tract pages ---------- */
+
+.tract-back {
+	margin: 0 0 0.5rem;
+	font-family: $sans-serif;
+	font-size: 0.9rem;
+
+	a {
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+}
+
+.tract-labels {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.35rem;
+	margin: -0.5rem 0 1rem;
+	font-family: $sans-serif;
+}
+
+.tract-editions {
+	margin: 1.5rem 0;
+	padding: 0.9rem 1rem;
+	border: 1px solid rgba(127, 127, 127, 0.3);
+	border-radius: 8px;
+	font-family: $sans-serif;
+
+	h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+	}
+
+	ul {
+		margin: 0;
+		padding-left: 1.2rem;
+	}
+
+	li {
+		margin: 0.2rem 0;
+	}
+}
+
+/* ---------- Recent page ---------- */
+
+.recent-section {
+	margin: 0 0 2.5rem;
+
+	h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	.post-list h3 {
+		margin: 0;
+		font-size: 1.05rem;
+	}
+}
+
+.recent-grid {
+	margin-bottom: 0.75rem;
+}
+
+.recent-more {
+	margin: 0;
+	font-family: $sans-serif;
+	font-weight: 700;
+
+	a {
+		text-decoration: none;
+	}
+}

@@ -8,7 +8,7 @@ pagination:
   collection: posts
   category: books
   per_page: 20
-  permalink: /books/page:num/
+  permalink: /page:num/
 ---
 
 Books on the gospel and assembly truth. Read them page by page here, or open the full PDF to read, save or print.

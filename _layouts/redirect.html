@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en' }}">
 <head>
   <meta charset="UTF-8">
   <title>{{ page.title }}</title>
-  <meta http-equiv="refresh" content="0; url={{ page.redirect_url }}">
+  <meta name="robots" content="noindex">
+  {%- assign target = page.redirect_url -%}
+  {%- if target contains "://" -%}{%- else -%}{%- assign target = target | relative_url -%}{%- endif %}
+  <link rel="canonical" href="{% if page.redirect_url contains '://' %}{{ target }}{% else %}{{ page.redirect_url | absolute_url }}{% endif %}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
 </head>
 <body>
-  <p>If you are not redirected automatically, <a href="{{ page.redirect_url }}">click here</a>.</p>
+  <p>This page has moved. If you are not taken there automatically, <a href="{{ target }}">continue here</a>.</p>
 </body>
 </html>

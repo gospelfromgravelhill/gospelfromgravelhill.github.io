@@ -24,7 +24,16 @@ layout: default
   </div>
   {%- endif -%}
 
+  {%- assign is_tract = false -%}
+  {%- if page.categories contains "tracts" -%}
+    {%- assign is_tract = true -%}
+    {%- include tract-meta.html post=page -%}
+  {%- endif %}
+
   <header>
+    {%- if is_tract %}
+    <p class="tract-back"><a href="{{ '/tracts/' | relative_url }}">&larr; Back to the tract library</a></p>
+    {%- endif %}
     <h1 class="postTitle">{{ page.title }}</h1>
 
     {%- assign plain_text = content | strip_html -%}
@@ -46,9 +55,47 @@ layout: default
         {{ reading_minutes }} min read
       {%- endif %}
     </p>
+
+    {%- if is_tract and tract_language != "English" or is_tract and tract_format != "Tract" %}
+    <p class="tract-labels">
+      {%- if tract_language != "English" %}<span class="tract-tag">{{ tract_language }}</span>{% endif -%}
+      {%- if tract_format != "Tract" %}<span class="tract-tag">{{ tract_format }}</span>{% endif -%}
+    </p>
+    {%- endif %}
   </header>
 
   {{ content }}
+
+  {%- if is_tract -%}
+    {%- comment -%} Other editions: tracts with the same title apart from anything in brackets {%- endcomment -%}
+    {%- assign this_base = tract_base -%}
+    {%- assign this_url = page.url -%}
+    {%- capture editions -%}
+      {%- for other in site.categories.tracts -%}
+        {%- assign other_base = other.title | remove_first: "Tract - " | split: " (" | first | strip | downcase -%}
+        {%- if other_base == this_base and other.url != this_url and other.layout != "redirect" -%}
+          {%- include tract-meta.html post=other -%}
+          {%- if true -%}
+            {%- assign ed_note = "" -%}
+            {%- if tract_language != "English" -%}{%- assign ed_note = tract_language -%}{%- endif -%}
+            {%- unless tract_format == "Tract" or tract_title contains tract_format -%}
+              {%- if ed_note != "" -%}{%- assign ed_note = ed_note | append: ", " -%}{%- endif -%}
+              {%- assign ed_note = ed_note | append: tract_format -%}
+            {%- endunless -%}
+            <li><a href="{{ other.url | relative_url }}">{{ tract_title }}</a>{% if ed_note != "" %} ({{ ed_note }}){% endif %}</li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if editions != "" %}
+  <aside class="tract-editions" aria-label="Other editions">
+    <h2>Also available</h2>
+    <ul>{{ editions }}</ul>
+  </aside>
+    {%- endif -%}
+    {%- comment -%} Restore this tract's own details after looking at the others {%- endcomment -%}
+    {%- include tract-meta.html post=page -%}
+  {%- endif %}
 
   {%- comment -%} Previous / Next within the same section {%- endcomment -%}
   {%- assign section = page.categories | first -%}

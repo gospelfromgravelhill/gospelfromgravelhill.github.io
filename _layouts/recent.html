@@ -2,32 +2,82 @@
 layout: default
 ---
 
+{%- comment -%}
+  Recent: the newest posts from each section, so one large upload
+  (such as many tracts on one day) doesn't hide everything else.
+  Change the numbers below to show more or fewer in a section.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+
 <header class="post-header">
   <h1 class="post-title">{{ page.title }}</h1>
 </header>
 
-<ul class="post-list">
-  {% assign items = paginator.posts | default: paginator.docs %}
-  {% for post in items %}
-    <li>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      {% if post.date %}
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      {% endif %}
-      {%- capture post_summary -%}{% include summary.html post=post %}{%- endcapture -%}
-      {%- if post_summary != "" %}
-        <p>{{ post_summary | truncate: 160 }}</p>
-      {%- endif %}
-    </li>
-  {% endfor %}
-</ul>
+{%- if content != "" %}
+<div class="section-intro">
+  {{ content }}
+</div>
+{%- endif %}
 
-<nav class="pagination">
-  {% if paginator.previous_page_path %}
-    <a href="{{ paginator.previous_page_path | relative_url }}">&laquo; Newer</a>
-  {% endif %}
-  <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-  {% if paginator.next_page_path %}
-    <a href="{{ paginator.next_page_path | relative_url }}">Older &raquo;</a>
-  {% endif %}
-</nav>
+{%- assign recent_tracts = site.categories.tracts | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign recent_articles = site.categories.articles | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign recent_books = site.categories.books | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign recent_audio = site.posts | where_exp: "p", "p.path contains '_posts/audio/'" | where_exp: "p", "p.layout != 'redirect'" -%}
+
+<section class="recent-section" aria-labelledby="recent-tracts">
+  <h2 id="recent-tracts">Tracts</h2>
+  <ul class="tract-grid recent-grid">
+    {%- for item in recent_tracts limit: 8 -%}
+      {%- include tract-meta.html post=item -%}
+      <li class="tract-card">
+        <a class="tract-card__link" href="{{ item.url | relative_url }}">
+          <span class="tract-card__cover">
+            {%- if tract_cover != "" -%}<img src="{{ tract_cover }}" alt="" width="300" height="465" loading="lazy" decoding="async" onerror="this.remove()">{%- endif -%}
+          </span>
+          <span class="tract-card__title">{{ tract_title }}</span>
+        </a>
+        {%- if tract_language != "English" %}<p class="tract-card__meta"><span class="tract-tag">{{ tract_language }}</span></p>{% endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <p class="recent-more"><a href="{{ '/tracts/' | relative_url }}">All {{ recent_tracts.size }} tracts &rarr;</a></p>
+</section>
+
+<section class="recent-section" aria-labelledby="recent-articles">
+  <h2 id="recent-articles">Articles</h2>
+  <ul class="post-list">
+    {%- for post in recent_articles limit: 6 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/articles/' | relative_url }}">All {{ recent_articles.size }} articles &rarr;</a></p>
+</section>
+
+<section class="recent-section" aria-labelledby="recent-audio">
+  <h2 id="recent-audio">Audio</h2>
+  <ul class="post-list">
+    {%- for post in recent_audio limit: 6 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/audio/' | relative_url }}">All audio &rarr;</a></p>
+</section>
+
+<section class="recent-section" aria-labelledby="recent-books">
+  <h2 id="recent-books">Books</h2>
+  <ul class="post-list">
+    {%- for post in recent_books limit: 4 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/books/' | relative_url }}">All books &rarr;</a></p>
+</section>

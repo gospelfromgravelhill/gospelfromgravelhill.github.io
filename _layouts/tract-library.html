@@ -1,0 +1,89 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Gospel Tract Library (/tracts/).
+  Every post in the "tracts" category is listed here as a card, A to Z.
+  Search, the Language and Format menus and sorting are added by
+  assets/js/tracts.js. Without JavaScript the full list still shows.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+
+{%- assign library = site.categories.tracts | where_exp: "p", "p.layout != 'redirect'" | sort_natural: "title" -%}
+
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+</header>
+
+{%- if content != "" %}
+<div class="section-intro">
+  {{ content }}
+</div>
+{%- endif %}
+
+<form class="tract-tools" role="search" aria-label="Find a tract" hidden>
+  <div class="tract-tools__search">
+    <label for="tract-q" class="tract-tools__label">Search tracts</label>
+    <input type="search" id="tract-q" name="q" placeholder="Search by title, language or format" autocomplete="off">
+  </div>
+
+  <div class="tract-tools__row">
+    <div class="tract-tools__field">
+      <label for="tract-lang" class="tract-tools__label">Language</label>
+      <select id="tract-lang" name="lang">
+        <option value="">All languages</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="tract-format" class="tract-tools__label">Format</label>
+      <select id="tract-format" name="format">
+        <option value="">All formats</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="tract-sort" class="tract-tools__label">Sort</label>
+      <select id="tract-sort" name="sort">
+        <option value="az">Title A–Z</option>
+        <option value="za">Title Z–A</option>
+        <option value="new">Newest first</option>
+      </select>
+    </div>
+
+    <button type="reset" class="tract-tools__clear">Clear</button>
+  </div>
+</form>
+
+<p class="tract-count" role="status" aria-live="polite">{{ library.size }} tracts</p>
+
+<ul class="tract-grid" id="tract-grid">
+  {%- for item in library -%}
+    {%- include tract-meta.html post=item -%}
+    <li class="tract-card"
+        data-title="{{ tract_title | escape }}"
+        data-lang="{{ tract_language }}"
+        data-format="{{ tract_format }}"
+        data-date="{{ item.date | date: '%Y%m%d%H%M' }}"
+        data-search="{{ tract_title | append: ' ' | append: tract_language | append: ' ' | append: tract_format | append: ' ' | append: item.description | append: ' ' | append: item.scripture | downcase | escape }}">
+      <a class="tract-card__link" href="{{ item.url | relative_url }}">
+        <span class="tract-card__cover">
+          {%- if tract_cover != "" -%}
+          <img src="{{ tract_cover }}" alt="" width="300" height="465" loading="lazy" decoding="async" onerror="this.remove()">
+          {%- endif -%}
+        </span>
+        <span class="tract-card__title">{{ tract_title }}</span>
+      </a>
+      <p class="tract-card__meta">
+        {%- if tract_language != "English" %}<span class="tract-tag">{{ tract_language }}</span>{% endif -%}
+        {%- if tract_format != "Tract" %}<span class="tract-tag">{{ tract_format }}</span>{% endif -%}
+        {%- if tract_pdf != "" %}<a class="tract-card__pdf" href="{{ tract_pdf }}" target="_blank" rel="noopener" aria-label="Open the PDF of {{ tract_title | escape }}">PDF</a>{% endif -%}
+      </p>
+    </li>
+  {%- endfor -%}
+</ul>
+
+<p class="tract-empty" hidden>No tracts match. Try fewer words, or <button type="button" class="tract-empty__clear">clear the search</button>.</p>
+
+<script src="{{ '/assets/js/tracts.js' | relative_url }}" defer></script>

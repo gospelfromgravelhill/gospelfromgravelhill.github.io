@@ -28,13 +28,24 @@
 .EXAMPLE
     Re-make every cover (for example after replacing a tract PDF):
         powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1 -Force
+
+.EXAMPLE
+    Re-make only some covers (any part of the PDF name, * allowed):
+        powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1 -Force -Only Heart-Checkup,More-than-a-Game
+
+.NOTES
+    Folded cards: if page 1 shows both sides of a folded card, add one line to
+    the tract's front matter and re-make its cover with -Force -Only:
+        cover_crop: right-half    (front cover is the right half of page 1)
+        cover_crop: left-half     (front cover is the left half of page 1)
 #>
 [CmdletBinding()]
 param(
     [string]$Item = 'gospel-from-gravel-hill-library',
     [int]$Width = 300,
     [ValidateRange(40, 100)][int]$Quality = 80,
-    [switch]$Force
+    [switch]$Force,
+    [string[]]$Only
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,14 +62,30 @@ if (-not (Test-Path -LiteralPath $postsDir)) {
     throw "Can't find the _posts folder. Put this script in the repo's tools folder and run it from there."
 }
 
-# 1. Find every PDF shown with the pdf.html include
+# 1. Find every PDF shown with the pdf.html include (and any cover_crop setting)
 $pattern = '\{%-?\s*include\s+pdf\.html\s+file="([^"]+\.pdf)"'
+$crops = @{}
 $pdfs = Get-ChildItem -LiteralPath $postsDir -Recurse -File -Filter '*.md' |
     ForEach-Object {
         $text = Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8
-        foreach ($m in [regex]::Matches($text, $pattern)) { $m.Groups[1].Value }
+        $crop = $null
+        $cm = [regex]::Match($text, '(?m)^cover_crop:\s*(left-half|right-half)\s*$')
+        if ($cm.Success) { $crop = $cm.Groups[1].Value }
+        foreach ($m in [regex]::Matches($text, $pattern)) {
+            if ($crop) { $crops[$m.Groups[1].Value] = $crop }
+            $m.Groups[1].Value
+        }
     } |
     Sort-Object -Unique
+
+if ($Only) {
+    # "-Only a,b" arrives as one piece of text when run with -File, so split it here
+    $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $pdfs = @($pdfs | Where-Object {
+        $name = $_
+        @($Only | Where-Object { $name -like ('*' + $_.Trim('*') + '*') }).Count -gt 0
+    })
+}
 
 Write-Host ("Found {0} PDFs in the posts." -f @($pdfs).Count)
 
@@ -111,21 +138,32 @@ foreach ($pdf in $pdfs) {
     $img = $null; $bmp = $null; $g = $null
     try {
         $img = [Drawing.Image]::FromFile($tmp)
-        $w = [Math]::Min($Width, $img.Width)
-        $h = [int][Math]::Round($img.Height * $w / $img.Width)
+
+        # Part of page 1 to use (all of it, or one half for folded cards)
+        $srcX = 0; $srcW = $img.Width
+        switch ($crops[$pdf]) {
+            'right-half' { $srcX = [int][Math]::Floor($img.Width / 2); $srcW = $img.Width - $srcX }
+            'left-half'  { $srcW = [int][Math]::Floor($img.Width / 2) }
+        }
+
+        $w = [Math]::Min($Width, $srcW)
+        $h = [int][Math]::Round($img.Height * $w / $srcW)
 
         $bmp = New-Object Drawing.Bitmap $w, $h
         $g = [Drawing.Graphics]::FromImage($bmp)
         $g.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
         $g.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::HighQuality
         $g.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-        $g.DrawImage($img, 0, 0, $w, $h)
+        $dest = New-Object Drawing.Rectangle 0, 0, $w, $h
+        $g.DrawImage($img, $dest, $srcX, 0, $srcW, $img.Height, [Drawing.GraphicsUnit]::Pixel)
 
         if (-not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
         $bmp.Save($outFile, $jpegCodec, $encoderParams)
 
         $kb = [Math]::Round((Get-Item -LiteralPath $outFile).Length / 1KB)
-        Write-Host ("made ({0} KB)" -f $kb) -ForegroundColor Green
+        $note = ''
+        if ($crops[$pdf]) { $note = ', ' + $crops[$pdf] }
+        Write-Host ("made ({0} KB{1})" -f $kb, $note) -ForegroundColor Green
         $made++
     } catch {
         Write-Host ("could not read the image: {0}" -f $_.Exception.Message) -ForegroundColor Red

@@ -31,6 +31,14 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
   `{% include pdf.html file="tracts/Tract-Name.pdf" %}` (path inside the Internet Archive item).
   Phones get the cover and an "Open the PDF" button; desktops also see the PDF in the page.
   For a PDF stored in another archive.org item use `{% include pdf.html url="https://archive.org/download/..." %}`.
+- **Tract library** (`/tracts/`): every post with `category: tracts` appears automatically, A–Z, with search and
+  Language / Format menus (`_layouts/tract-library.html`, `assets/js/tracts.js`, `_sass/modules/_tracts.scss`).
+  Language comes from "(Spanish)" etc. at the end of the title and format from "Booklet" or "Card" in the title;
+  add `language:` or `format:` to a tract's front matter to override. Tracts whose titles match apart from
+  anything in brackets are linked to each other as "Also available".
+- **Folded cards**: if a tract's cover shows both sides of a fold, add `cover_crop: right-half` (or `left-half`)
+  to its front matter and run `.\tools\make-covers.ps1 -Force -Only Name-of-Tract`.
+- **Old addresses**: each file in `redirects/` sends one old address to its new page.
 - **Tract covers**: after adding new tracts, run `powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1`
   from the repo folder. It saves a small page-1 image for each new PDF in `assets/covers/` so tract pages show their
   cover straight away (without it the cover comes from archive.org, which can take several seconds). Commit the new covers.
