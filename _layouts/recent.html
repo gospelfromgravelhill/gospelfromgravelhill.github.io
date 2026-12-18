@@ -5,6 +5,8 @@ layout: default
 {%- comment -%}
   Recent: the newest posts from each section, so one large upload
   (such as many tracts on one day) doesn't hide everything else.
+  Order: Audio, Articles, Books, Tracts, Charts. A section with no posts
+  is left out (Charts has none yet).
   Change the numbers below to show more or fewer in a section.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
@@ -22,8 +24,55 @@ layout: default
 {%- assign recent_tracts = site.categories.tracts | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign recent_articles = site.categories.articles | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign recent_books = site.categories.books | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign recent_charts = site.categories.charts | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign recent_audio = site.posts | where_exp: "p", "p.path contains '_posts/audio/'" | where_exp: "p", "p.layout != 'redirect'" -%}
 
+{%- if recent_audio.size > 0 %}
+<section class="recent-section" aria-labelledby="recent-audio">
+  <h2 id="recent-audio">Audio</h2>
+  <ul class="post-list">
+    {%- for post in recent_audio limit: 6 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/audio/' | relative_url }}">All audio &rarr;</a></p>
+</section>
+{%- endif %}
+
+{%- if recent_articles.size > 0 %}
+<section class="recent-section" aria-labelledby="recent-articles">
+  <h2 id="recent-articles">Articles</h2>
+  <ul class="post-list">
+    {%- for post in recent_articles limit: 6 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/articles/' | relative_url }}">All {{ recent_articles.size }} articles &rarr;</a></p>
+</section>
+{%- endif %}
+
+{%- if recent_books.size > 0 %}
+<section class="recent-section" aria-labelledby="recent-books">
+  <h2 id="recent-books">Books</h2>
+  <ul class="post-list">
+    {%- for post in recent_books limit: 4 %}
+    <li>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="recent-more"><a href="{{ '/books/' | relative_url }}">All books &rarr;</a></p>
+</section>
+{%- endif %}
+
+{%- if recent_tracts.size > 0 %}
 <section class="recent-section" aria-labelledby="recent-tracts">
   <h2 id="recent-tracts">Tracts</h2>
   <ul class="tract-grid recent-grid">
@@ -42,42 +91,19 @@ layout: default
   </ul>
   <p class="recent-more"><a href="{{ '/tracts/' | relative_url }}">All {{ recent_tracts.size }} tracts &rarr;</a></p>
 </section>
+{%- endif %}
 
-<section class="recent-section" aria-labelledby="recent-articles">
-  <h2 id="recent-articles">Articles</h2>
+{%- if recent_charts.size > 0 %}
+<section class="recent-section" aria-labelledby="recent-charts">
+  <h2 id="recent-charts">Charts</h2>
   <ul class="post-list">
-    {%- for post in recent_articles limit: 6 %}
+    {%- for post in recent_charts limit: 4 %}
     <li>
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
     </li>
     {%- endfor %}
   </ul>
-  <p class="recent-more"><a href="{{ '/articles/' | relative_url }}">All {{ recent_articles.size }} articles &rarr;</a></p>
+  <p class="recent-more"><a href="{{ '/charts/' | relative_url }}">All charts &rarr;</a></p>
 </section>
-
-<section class="recent-section" aria-labelledby="recent-audio">
-  <h2 id="recent-audio">Audio</h2>
-  <ul class="post-list">
-    {%- for post in recent_audio limit: 6 %}
-    <li>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p class="recent-more"><a href="{{ '/audio/' | relative_url }}">All audio &rarr;</a></p>
-</section>
-
-<section class="recent-section" aria-labelledby="recent-books">
-  <h2 id="recent-books">Books</h2>
-  <ul class="post-list">
-    {%- for post in recent_books limit: 4 %}
-    <li>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p class="recent-more"><a href="{{ '/books/' | relative_url }}">All books &rarr;</a></p>
-</section>
+{%- endif %}

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Works out an article's display details. Used by the Articles library and by
+  article pages. Sets these variables for the page that includes it:
+
+    article_title   title without "Author - " at the start
+    article_author  the author: line
+    article_series  the series: line (blank if not part of a series)
+    article_part    the part: number (blank if none)
+    article_pdf     link to the PDF
+    article_cover   link to the cover image (blank if none)
+
+  Usage:  {% include article-meta.html post=item %}
+
+  To put an article in a series, add two lines to its front matter:
+    series: "His Name Shall Be Called Wonderful"
+    part: 24
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- assign am_post = include.post -%}
+{%- assign article_author = am_post.author | default: "" -%}
+{%- assign article_title = am_post.title -%}
+{%- if article_author != "" -%}
+	{%- assign am_start = am_post.title | slice: 0, article_author.size -%}
+	{%- if am_start == article_author -%}
+		{%- assign am_rest = am_post.title | remove_first: article_author | strip -%}
+		{%- assign am_first = am_rest | slice: 0, 1 -%}
+		{%- if am_first == "-" -%}
+			{%- assign article_title = am_rest | remove_first: "-" | strip -%}
+		{%- endif -%}
+	{%- endif -%}
+{%- endif -%}
+{%- assign article_series = am_post.series | default: "" -%}
+{%- assign article_part = am_post.part | default: "" -%}
+
+{%- assign article_pdf = "" -%}
+{%- assign article_cover = "" -%}
+{%- if am_post.content contains "pdf-viewer__open" -%}
+	{%- assign article_pdf = am_post.content | split: 'class="button pdf-viewer__open" href="' | last | split: '"' | first -%}
+{%- endif -%}
+{%- if am_post.content contains "pdf-viewer__cover" -%}
+	{%- assign am_after = am_post.content | split: 'class="pdf-viewer__cover"' | last -%}
+	{%- assign article_cover = am_after | split: 'src="' | slice: 1 | first | split: '"' | first -%}
+{%- endif -%}

@@ -6,7 +6,7 @@ layout: default
   Gospel Tract Library (/tracts/).
   Every post in the "tracts" category is listed here as a card, A to Z.
   Search, the Language and Format menus and sorting are added by
-  assets/js/tracts.js. Without JavaScript the full list still shows.
+  assets/js/library.js (shared with the Articles library). Without JavaScript the full list still shows.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
 
@@ -22,7 +22,7 @@ layout: default
 </div>
 {%- endif %}
 
-<form class="tract-tools" role="search" aria-label="Find a tract" hidden>
+<form class="tract-tools" role="search" aria-label="Find a tract" data-library="tract-grid" data-noun="tracts" data-default-sort="az" hidden>
   <div class="tract-tools__search">
     <label for="tract-q" class="tract-tools__label">Search tracts</label>
     <input type="search" id="tract-q" name="q" placeholder="Search by title, language or format" autocomplete="off">
@@ -31,14 +31,14 @@ layout: default
   <div class="tract-tools__row">
     <div class="tract-tools__field">
       <label for="tract-lang" class="tract-tools__label">Language</label>
-      <select id="tract-lang" name="lang">
+      <select id="tract-lang" name="lang" data-filter>
         <option value="">All languages</option>
       </select>
     </div>
 
     <div class="tract-tools__field">
       <label for="tract-format" class="tract-tools__label">Format</label>
-      <select id="tract-format" name="format">
+      <select id="tract-format" name="format" data-filter>
         <option value="">All formats</option>
       </select>
     </div>
@@ -86,4 +86,4 @@ layout: default
 
 <p class="tract-empty" hidden>No tracts match. Try fewer words, or <button type="button" class="tract-empty__clear">clear the search</button>.</p>
 
-<script src="{{ '/assets/js/tracts.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/library.js' | relative_url }}" defer></script>

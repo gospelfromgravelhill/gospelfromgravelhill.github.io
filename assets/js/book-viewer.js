@@ -5,7 +5,7 @@
      <a href="page002.jpg" data-lightbox="book" data-title="Page 2"></a>
      ...
 
-   Click the cover to open. Use the arrows, the keyboard (left/right, Esc) or swipe on a phone.
+   Click the cover (or a button with data-book-open="book") to open. Use the arrows, the keyboard (left/right, Esc) or swipe on a phone.
    Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 */
 (function () {
@@ -136,5 +136,14 @@
 				open(group, i);
 			});
 		});
+	});
+
+	// "Read online" buttons (data-book-open="book") open that book at page 1.
+	// They stay hidden until this script runs, so they never show without it.
+	Array.prototype.forEach.call(document.querySelectorAll('[data-book-open]'), function (btn) {
+		var group = groups[btn.getAttribute('data-book-open')];
+		if (!group) return;
+		btn.hidden = false;
+		btn.addEventListener('click', function () { open(group, 0); });
 	});
 })();

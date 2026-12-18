@@ -1,0 +1,92 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Articles library (/articles/).
+  Every post in the "articles" category as a card, newest first.
+  Search, the Author and Series menus and sorting are added by
+  assets/js/library.js (shared with the Tract Library). Without JavaScript
+  the full list still shows, newest first.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+
+{%- assign library = site.categories.articles | where_exp: "p", "p.layout != 'redirect'" -%}
+
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+</header>
+
+{%- if content != "" %}
+<div class="section-intro">
+  {{ content }}
+</div>
+{%- endif %}
+
+<form class="tract-tools" role="search" aria-label="Find an article" data-library="article-grid" data-noun="articles" data-default-sort="new" hidden>
+  <div class="tract-tools__search">
+    <label for="article-q" class="tract-tools__label">Search articles</label>
+    <input type="search" id="article-q" name="q" placeholder="Search by title, author or series" autocomplete="off">
+  </div>
+
+  <div class="tract-tools__row">
+    <div class="tract-tools__field">
+      <label for="article-author" class="tract-tools__label">Author</label>
+      <select id="article-author" name="author" data-filter>
+        <option value="">All authors</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="article-series" class="tract-tools__label">Series</label>
+      <select id="article-series" name="series" data-filter data-order="az">
+        <option value="">All articles</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="article-sort" class="tract-tools__label">Sort</label>
+      <select id="article-sort" name="sort">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="az">Title A–Z</option>
+        <option value="part">Series order</option>
+      </select>
+    </div>
+
+    <button type="reset" class="tract-tools__clear">Clear</button>
+  </div>
+</form>
+
+<p class="tract-count" role="status" aria-live="polite">{{ library.size }} articles</p>
+
+<ul class="tract-grid article-grid" id="article-grid">
+  {%- for item in library -%}
+    {%- include article-meta.html post=item %}
+  <li class="tract-card article-card"
+      data-title="{{ article_title | escape }}"
+      data-author="{{ article_author | escape }}"
+      data-series="{{ article_series | escape }}"
+      data-part="{{ article_part }}"
+      data-date="{{ item.date | date: '%Y%m%d%H%M' }}"
+      data-search="{{ article_title | append: ' ' | append: article_author | append: ' ' | append: article_series | append: ' ' | append: item.description | downcase | escape }}">
+    <a class="tract-card__link" href="{{ item.url | relative_url }}">
+      <span class="tract-card__cover">
+        {%- if article_cover != "" -%}
+        <img src="{{ article_cover }}" alt="" width="300" height="388" loading="lazy" decoding="async" onerror="this.remove()">
+        {%- endif -%}
+      </span>
+      <span class="tract-card__title">{{ article_title }}</span>
+    </a>
+    <p class="book-card__author">{{ article_author }}</p>
+    <p class="tract-card__meta">
+      <time class="article-card__date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+      {%- if article_pdf != "" %}<a class="tract-card__pdf" href="{{ article_pdf }}" target="_blank" rel="noopener" aria-label="Open the PDF of {{ article_title | escape }}">PDF</a>{% endif -%}
+    </p>
+  </li>
+  {%- endfor %}
+</ul>
+
+<p class="tract-empty" hidden>No articles match. Try fewer words, or <button type="button" class="tract-empty__clear">clear the search</button>.</p>
+
+<script src="{{ '/assets/js/library.js' | relative_url }}" defer></script>
