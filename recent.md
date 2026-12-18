@@ -2,11 +2,9 @@
 layout: recent
 title: Recent
 permalink: /recent/
+description: "The newest tracts, articles, audio and books on The Gospel from Gravel Hill."
 pagination:
-  enabled: true
-  collection: posts          # use ALL posts in _posts/
-  per_page: 30               # change to taste
-  sort_field: "date"         # ensure newest first
-  sort_reverse: true
-  permalink: /recent/page:num/
+  enabled: false
 ---
+
+The newest additions in each part of the site.

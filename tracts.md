@@ -1,14 +1,11 @@
 ---
-layout: category
-title: Tracts
+layout: tract-library
+title: Gospel Tract Library
 category: tracts
 permalink: /tracts/
+description: "Gospel tracts to read, print and hand out, in English, Spanish, Ukrainian, Tagalog, Vietnamese, French, Arabic and Hindi."
 pagination:
-  enabled: true
-  collection: posts
-  category: tracts
-  per_page: 20
-  permalink: /tracts/page:num/
+  enabled: false
 ---
 
-Gospel tracts to read, print and hand out. Open any tract to read it on screen, or print copies to give away.
+Gospel tracts to read, print and hand out. Search or choose a language, then open any tract to read it on screen or print copies to give away.

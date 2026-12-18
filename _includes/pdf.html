@@ -46,6 +46,7 @@
 			width="300"
 			height="465"
 			loading="lazy"
+			onload="if(this.naturalWidth&&this.naturalWidth<260)this.style.maxWidth=Math.round(this.naturalWidth*1.25)+'px'"
 			onerror="this.parentNode.remove()"
 		>
 	</a>

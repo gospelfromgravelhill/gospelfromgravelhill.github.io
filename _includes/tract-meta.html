@@ -1,0 +1,69 @@
+{%- comment -%}
+  Works out a tract's display details from its post. Used by the tract library
+  and by tract pages. Sets these variables for the page that includes it:
+
+    tract_title     title without "Tract - " and without "(Language)" at the end
+    tract_base      title without anything in brackets (used to find other editions)
+    tract_language  English, Spanish, Ukrainian, ...  ("Ukrainian and English" for bilingual)
+    tract_format    Tract, Card or Booklet
+    tract_pdf       link to the PDF
+    tract_cover     link to the cover image (blank if none)
+
+  Usage:  {% include tract-meta.html post=item %}
+
+  A tract's front matter can override the language or format:
+    language: Spanish
+    format: Booklet
+
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- assign tm_post = include.post -%}
+{%- assign tm_raw = tm_post.title | remove_first: "Tract - " | strip -%}
+
+{%- comment -%} Language: front matter first, then "(Language)" at the end of the title {%- endcomment -%}
+{%- assign tract_language = tm_post.language -%}
+{%- assign tract_title = tm_raw -%}
+{%- unless tract_language -%}
+	{%- assign tract_language = "English" -%}
+	{%- assign tm_known = "Ukrainian and English,Spanish,Ukrainian,Tagalog,Vietnamese,French,Arabic,Hindi,Portuguese,German,Russian,Chinese,Korean,Inuktitut" | split: "," -%}
+	{%- for tm_lang in tm_known -%}
+		{%- capture tm_suffix %} ({{ tm_lang }}){% endcapture -%}
+		{%- assign tm_marked = tm_raw | append: "|end|" -%}
+		{%- assign tm_needle = tm_suffix | append: "|end|" -%}
+		{%- if tm_marked contains tm_needle -%}
+			{%- assign tract_language = tm_lang -%}
+			{%- assign tract_title = tm_raw | remove: tm_suffix | strip -%}
+			{%- break -%}
+		{%- endif -%}
+	{%- endfor -%}
+{%- else -%}
+	{%- capture tm_suffix %} ({{ tract_language }}){% endcapture -%}
+	{%- assign tract_title = tm_raw | remove: tm_suffix | strip -%}
+{%- endunless -%}
+
+{%- comment -%} Format: front matter first, then the title {%- endcomment -%}
+{%- assign tract_format = tm_post.format -%}
+{%- unless tract_format -%}
+	{%- assign tm_lower = tm_raw | downcase -%}
+	{%- if tm_lower contains "booklet" -%}
+		{%- assign tract_format = "Booklet" -%}
+	{%- elsif tm_lower contains " card" or tm_lower contains "card " -%}
+		{%- assign tract_format = "Card" -%}
+	{%- else -%}
+		{%- assign tract_format = "Tract" -%}
+	{%- endif -%}
+{%- endunless -%}
+
+{%- comment -%} Base title for matching editions: drop anything in brackets {%- endcomment -%}
+{%- assign tract_base = tract_title | split: " (" | first | strip | downcase -%}
+
+{%- comment -%} PDF and cover, read from the post's PDF viewer {%- endcomment -%}
+{%- assign tract_pdf = "" -%}
+{%- assign tract_cover = "" -%}
+{%- if tm_post.content contains "pdf-viewer__open" -%}
+	{%- assign tract_pdf = tm_post.content | split: 'class="button pdf-viewer__open" href="' | last | split: '"' | first -%}
+{%- endif -%}
+{%- if tm_post.content contains "pdf-viewer__cover" -%}
+	{%- assign tm_after = tm_post.content | split: 'class="pdf-viewer__cover"' | last -%}
+	{%- assign tract_cover = tm_after | split: 'src="' | slice: 1 | first | split: '"' | first -%}
+{%- endif -%}

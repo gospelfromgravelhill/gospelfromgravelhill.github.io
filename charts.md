@@ -8,7 +8,7 @@ pagination:
   collection: posts
   category: charts
   per_page: 20
-  permalink: /charts/page:num/
+  permalink: /page:num/
 ---
 
 Charts on Scripture and doctrine.
