@@ -1,0 +1,48 @@
+{%- comment -%}
+  Works out a book's display details from its front matter. Used by the Books
+  page and by book pages (_includes/book.html). Sets for the including page:
+
+    book_title    title without "Author - " at the start
+    book_author   the author: line (or the part of the title before " - ")
+    book_cover    cover image: assets/covers/books/<pdf name>.jpg if it exists
+                  (made by tools/make-covers.ps1), otherwise page 1 from archive.org
+    book_pdf_url  link to the main PDF
+    book_cbz_url  link to the .cbz file (blank if none)
+    book_online   true when the book can be read page by page on the site
+
+  Usage:  {% include book-meta.html post=item %}
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- assign bm_post = include.post -%}
+
+{%- assign bm_bits = bm_post.title | split: " - " -%}
+{%- if bm_bits.size > 1 -%}
+	{%- assign bm_prefix = bm_bits | first | append: " - " -%}
+	{%- assign book_title = bm_post.title | remove_first: bm_prefix | strip -%}
+	{%- assign book_author = bm_post.author | default: bm_bits.first -%}
+{%- else -%}
+	{%- assign book_title = bm_post.title -%}
+	{%- assign book_author = bm_post.author | default: "" -%}
+{%- endif -%}
+
+{%- assign book_pdf_url = "" -%}
+{%- assign book_cbz_url = "" -%}
+{%- assign book_cover = "" -%}
+{%- if bm_post.book_pdf -%}
+	{%- assign book_pdf_url = site.archive_url | append: "/" | append: bm_post.book_pdf -%}
+	{%- assign bm_local = "/assets/covers/" | append: bm_post.book_pdf | replace: ".pdf", ".jpg" -%}
+	{%- assign bm_found = site.static_files | where: "path", bm_local | first -%}
+	{%- if bm_found -%}
+		{%- assign book_cover = bm_local | relative_url -%}
+	{%- else -%}
+		{%- assign bm_name = bm_post.book_pdf | split: "/" | last | remove: ".pdf" -%}
+		{%- assign bm_dir = bm_post.book_pdf | remove: ".pdf" | remove: bm_name -%}
+		{%- assign book_cover = site.archive_url | append: "/" | append: bm_dir | append: bm_name | append: "_jp2.zip/" | append: bm_name | append: "_jp2%2F" | append: bm_name | append: "_0000.jp2&ext=jpg" -%}
+	{%- endif -%}
+{%- endif -%}
+{%- if bm_post.book_cbz -%}
+	{%- assign book_cbz_url = site.archive_url | append: "/" | append: bm_post.book_cbz -%}
+{%- endif -%}
+
+{%- assign book_online = false -%}
+{%- if bm_post.book_pages_folder and bm_post.book_pages > 0 -%}{%- assign book_online = true -%}{%- endif -%}

@@ -1,0 +1,78 @@
+{%- comment -%}
+  A book page: cover, author, buttons, and every page for reading online.
+  Everything comes from the book's front matter, so a book post is just:
+
+    ---
+    layout: post
+    title: "Author Name - Book Title"
+    date: 2025-08-09 13:00:00
+    category: books
+    author: Author Name
+    book_pdf: books/Author-Name-Book-Title.pdf
+    book_pdf_label: Part 1 (PDF)                    (optional: wording for the PDF button)
+    book_cbz: books/Author-Name-Book-Title.cbz      (optional)
+    book_pages_folder: books/Author-Name-Book-Title (optional: folder of page001.jpg, page002.jpg ...)
+    book_pages: 34                                  (optional: how many pages are in that folder)
+    book_files:                                     (optional: more download buttons)
+      - label: Part 2 (PDF)
+        file: books/Part-2.pdf
+    book_audio: true                                (optional: shows "Audiobook" on the Books page)
+    ---
+    {% include book.html %}
+
+  Anything written after the include (an audiobook player, a note) shows below.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- include book-meta.html post=page -%}
+{%- assign bk_pages_base = site.archive_url | append: "/" | append: page.book_pages_folder | append: "/page" -%}
+
+<div class="book">
+  <div class="book__cover">
+    {%- if book_online %}
+    <a href="{{ bk_pages_base }}001.jpg" data-lightbox="book" data-title="Page 1" aria-label="Read {{ book_title | escape }} online, starting at the cover">
+      <img src="{{ book_cover | escape }}" alt="Cover of {{ book_title | escape }}" width="300" height="465" decoding="async">
+    </a>
+    {%- elsif book_cover != "" %}
+    <img src="{{ book_cover | escape }}" alt="Cover of {{ book_title | escape }}" width="300" height="465" decoding="async">
+    {%- endif %}
+  </div>
+
+  <div class="book__info">
+    {%- if book_author != "" %}
+    <p class="book__author">by {{ book_author }}</p>
+    {%- endif %}
+
+    <p class="book__actions">
+      {%- if book_online %}
+      <button type="button" class="button book__read" data-book-open="book" hidden>Read online</button>
+      {%- endif -%}
+      {%- if book_pdf_url != "" %}
+      <a class="button" href="{{ book_pdf_url }}" target="_blank" rel="noopener">{{ page.book_pdf_label | default: "Open the PDF" }}</a>
+      {%- endif -%}
+      {%- for f in page.book_files %}
+      <a class="button" href="{{ site.archive_url }}/{{ f.file }}" target="_blank" rel="noopener">{{ f.label }}</a>
+      {%- endfor -%}
+      {%- if book_cbz_url != "" %}
+      <a class="button button--quiet" href="{{ book_cbz_url }}" download>Download .cbz</a>
+      {%- endif %}
+    </p>
+
+    {%- if book_online %}
+    <p class="book__note">{{ page.book_pages }} pages. Tap the cover to read here; turn pages with the arrows, your keyboard, or a swipe. The PDF opens in a new tab, where you can read, save or print it.</p>
+    {%- elsif book_pdf_url != "" %}
+    <p class="book__note">The PDF opens in a new tab, where you can read, save or print it.</p>
+    {%- endif %}
+    {%- if book_cbz_url != "" %}
+    <p class="book__note">The .cbz file is for comic and e-book reader apps.</p>
+    {%- endif %}
+  </div>
+
+  {%- if book_online and page.book_pages > 1 %}
+  <div class="book__pages" hidden>
+    {%- for n in (2..page.book_pages) -%}
+      {%- assign bk_num = n | prepend: "00" | slice: -3, 3 %}
+    <a href="{{ bk_pages_base }}{{ bk_num }}.jpg" data-lightbox="book" data-title="Page {{ n }}"></a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</div>

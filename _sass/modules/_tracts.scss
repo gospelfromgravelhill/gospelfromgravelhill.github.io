@@ -313,3 +313,41 @@ html[data-theme="dark"] .tract-tools select option {
 		text-decoration: none;
 	}
 }
+
+/* ---------- Articles library and article pages ---------- */
+
+.article-grid .tract-card__cover {
+	aspect-ratio: 300 / 388;
+}
+
+.article-card__date {
+	opacity: 0.75;
+}
+
+.series-box {
+	margin: 1.5rem 0;
+	padding: 0.9rem 1rem;
+	border: 1px solid rgba(127, 127, 127, 0.3);
+	border-radius: 8px;
+	font-family: $sans-serif;
+
+	h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+	}
+
+	summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: $primary-color;
+	}
+
+	ol {
+		margin: 0.5rem 0 0;
+		padding-left: 1.6rem;
+	}
+
+	li {
+		margin: 0.2rem 0;
+	}
+}

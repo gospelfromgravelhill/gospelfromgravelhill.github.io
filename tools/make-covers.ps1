@@ -1,13 +1,14 @@
 <#
 .SYNOPSIS
-    Makes small cover images (page 1) for the tract and article PDFs, so tract
+    Makes small cover images (page 1) for the tract, article and book PDFs, so
     pages show their cover straight away instead of waiting for archive.org.
 
 .DESCRIPTION
     The Gospel from Gravel Hill - built and maintained by From Gravel Hill Enterprises
     https://fromgravelhill.ca/
 
-    For every post that shows a PDF with {% include pdf.html file="..." %}, this
+    For every post that shows a PDF with {% include pdf.html file="..." %}, and
+    every book with a book_pdf: line in its front matter, this
     script downloads page 1 from the Internet Archive item, shrinks it to a
     300-pixel-wide JPG (about 15-30 KB) and saves it in assets/covers/, using the
     same folder and name as the PDF:
@@ -62,8 +63,8 @@ if (-not (Test-Path -LiteralPath $postsDir)) {
     throw "Can't find the _posts folder. Put this script in the repo's tools folder and run it from there."
 }
 
-# 1. Find every PDF shown with the pdf.html include (and any cover_crop setting)
-$pattern = '\{%-?\s*include\s+pdf\.html\s+file="([^"]+\.pdf)"'
+# 1. Find every PDF shown with the pdf.html include or named by book_pdf: (and any cover_crop setting)
+$pattern = '(?m)\{%-?\s*include\s+pdf\.html\s+file="([^"]+\.pdf)"|^book_pdf:\s*"?([^"\r\n]+\.pdf)"?\s*$'
 $crops = @{}
 $pdfs = Get-ChildItem -LiteralPath $postsDir -Recurse -File -Filter '*.md' |
     ForEach-Object {
@@ -72,8 +73,10 @@ $pdfs = Get-ChildItem -LiteralPath $postsDir -Recurse -File -Filter '*.md' |
         $cm = [regex]::Match($text, '(?m)^cover_crop:\s*(left-half|right-half)\s*$')
         if ($cm.Success) { $crop = $cm.Groups[1].Value }
         foreach ($m in [regex]::Matches($text, $pattern)) {
-            if ($crop) { $crops[$m.Groups[1].Value] = $crop }
-            $m.Groups[1].Value
+            $found = $m.Groups[1].Value
+            if (-not $found) { $found = $m.Groups[2].Value.Trim() }
+            if ($crop) { $crops[$found] = $crop }
+            $found
         }
     } |
     Sort-Object -Unique

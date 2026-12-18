@@ -10,6 +10,9 @@ layout: default
   - Previous / Next stay in the same section (the post's first category),
     so a tract leads to the next tract, a speaker's message to that
     speaker's next message, and so on. Redirect posts are skipped.
+  - Articles in a series (series: and part: in the front matter) show a box
+    listing every part, and Previous / Next follow the parts in order.
+  - Tracts, articles and books get a link back to their library page.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
 
@@ -30,9 +33,19 @@ layout: default
     {%- include tract-meta.html post=page -%}
   {%- endif %}
 
+  {%- comment -%} Articles in a series: every part, in order {%- endcomment -%}
+  {%- assign series_parts = "" | split: "" -%}
+  {%- if page.series and page.categories contains "articles" -%}
+    {%- assign series_parts = site.categories.articles | where: "series", page.series | where_exp: "p", "p.layout != 'redirect'" | sort: "part" -%}
+  {%- endif %}
+
   <header>
     {%- if is_tract %}
     <p class="tract-back"><a href="{{ '/tracts/' | relative_url }}">&larr; Back to the tract library</a></p>
+    {%- elsif page.categories contains "articles" %}
+    <p class="tract-back"><a href="{{ '/articles/' | relative_url }}">&larr; Back to the articles</a></p>
+    {%- elsif page.categories contains "books" %}
+    <p class="tract-back"><a href="{{ '/books/' | relative_url }}">&larr; Back to the books</a></p>
     {%- endif %}
     <h1 class="postTitle">{{ page.title }}</h1>
 
@@ -97,12 +110,64 @@ layout: default
     {%- include tract-meta.html post=page -%}
   {%- endif %}
 
-  {%- comment -%} Previous / Next within the same section {%- endcomment -%}
+  {%- if series_parts.size > 1 -%}
+    {%- capture series_list -%}
+      {%- for p in series_parts -%}
+        {%- include article-meta.html post=p -%}
+        {%- comment -%} "His Name Shall Be Called Wonderful - Part 3" shows as "Part 3" {%- endcomment -%}
+        {%- assign part_label = article_title -%}
+        {%- if article_title contains page.series -%}
+          {%- assign part_bits = article_title | split: page.series -%}
+          {%- assign part_rest = "" -%}
+          {%- if part_bits.size > 1 -%}
+            {%- assign part_rest = part_bits | last | strip | remove_first: "-" | remove_first: ":" | strip | remove_first: "(" | remove_first: ")" | strip -%}
+          {%- endif -%}
+          {%- assign part_num = part_rest | plus: 0 | append: "" -%}
+          {%- if part_rest != "" and part_num == part_rest -%}
+            {%- assign part_label = "Part " | append: part_rest -%}
+          {%- elsif part_rest != "" -%}
+            {%- assign part_label = part_rest -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if p.url == page.url -%}
+          <li aria-current="page"><strong>{{ part_label }}</strong></li>
+        {%- else -%}
+          <li><a href="{{ p.url | relative_url }}">{{ part_label }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture %}
+  <aside class="series-box" aria-label="Series">
+    <h2>Series: {{ page.series }}</h2>
+    {%- if series_parts.size > 8 %}
+    <details>
+      <summary>All {{ series_parts.size }} parts</summary>
+      <ol>{{ series_list }}</ol>
+    </details>
+    {%- else %}
+    <ol>{{ series_list }}</ol>
+    {%- endif %}
+  </aside>
+  {%- endif %}
+
+  {%- comment -%} Previous / Next: through the series if there is one, otherwise within the same section {%- endcomment -%}
   {%- assign section = page.categories | first -%}
   {%- assign nav_prev = nil -%}
   {%- assign nav_next = nil -%}
+  {%- assign nav_prev_label = "&laquo; Previous" -%}
+  {%- assign nav_next_label = "Next &raquo;" -%}
 
-  {%- if section -%}
+  {%- if series_parts.size > 1 -%}
+    {%- assign nav_prev_label = "&laquo; Previous part" -%}
+    {%- assign nav_next_label = "Next part &raquo;" -%}
+    {%- for p in series_parts -%}
+      {%- if p.url == page.url -%}
+        {%- assign before_index = forloop.index0 | minus: 1 -%}
+        {%- if before_index >= 0 -%}{%- assign nav_prev = series_parts[before_index] -%}{%- endif -%}
+        {%- assign nav_next = series_parts[forloop.index] -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif section -%}
     {%- assign siblings = site.categories[section] | where_exp: "p", "p.layout != 'redirect'" -%}
     {%- for p in siblings -%}
       {%- if p.url == page.url -%}
@@ -125,7 +190,7 @@ layout: default
       href="{{ nav_prev.url | relative_url }}"
       rel="prev"
     >
-      <span class="postNav__label">&laquo; Previous</span>
+      <span class="postNav__label">{{ nav_prev_label }}</span>
       <span class="postNav__title">{{ nav_prev.title }}</span>
 
       {%- if nav_prev.image -%}
@@ -143,7 +208,7 @@ layout: default
       href="{{ nav_next.url | relative_url }}"
       rel="next"
     >
-      <span class="postNav__label">Next &raquo;</span>
+      <span class="postNav__label">{{ nav_next_label }}</span>
       <span class="postNav__title">{{ nav_next.title }}</span>
 
       {%- if nav_next.image -%}

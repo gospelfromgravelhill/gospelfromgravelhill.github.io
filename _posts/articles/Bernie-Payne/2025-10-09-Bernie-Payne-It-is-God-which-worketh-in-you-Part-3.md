@@ -4,6 +4,8 @@ title: "Bernie Payne - It is God which worketh in you - Part 3"
 date: 2025-10-09 09:35
 category: articles
 author: Bernie Payne
+series: "It is God which worketh in you"
+part: 3
 ---
 
 {% include pdf.html file="articles/Bernie-Payne/Bernie-Payne-It-is-God-which-worketh-in-you-Part-3.pdf" %}

@@ -32,21 +32,30 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
   Phones get the cover and an "Open the PDF" button; desktops also see the PDF in the page.
   For a PDF stored in another archive.org item use `{% include pdf.html url="https://archive.org/download/..." %}`.
 - **Tract library** (`/tracts/`): every post with `category: tracts` appears automatically, A–Z, with search and
-  Language / Format menus (`_layouts/tract-library.html`, `assets/js/tracts.js`, `_sass/modules/_tracts.scss`).
+  Language / Format menus (`_layouts/tract-library.html`, `assets/js/library.js`, `_sass/modules/_tracts.scss`).
   Language comes from "(Spanish)" etc. at the end of the title and format from "Booklet" or "Card" in the title;
   add `language:` or `format:` to a tract's front matter to override. Tracts whose titles match apart from
   anything in brackets are linked to each other as "Also available".
+- **Articles library** (`/articles/`): every post with `category: articles` appears automatically, newest first,
+  with search and Author / Series menus (`_layouts/article-library.html`, `assets/js/library.js`). Each article needs
+  an `author:` line, and its title should start with the author's name ("Author Name - Title").
+- **Article series**: add `series: "Series Name"` and `part: 3` to an article's front matter. The article page then
+  lists every part, Previous / Next follow the parts in order, and the Series menu on `/articles/` shows the series.
+- **Books** (`/books/`): each book post is front matter plus `{% include book.html %}`. See the notes at the top of
+  `_includes/book.html` for the lines to fill in (`author:`, `book_pdf:`, `book_pages_folder:`, `book_pages:` and so on).
+  Run `make-covers.ps1` after adding a book so its cover loads quickly.
 - **Folded cards**: if a tract's cover shows both sides of a fold, add `cover_crop: right-half` (or `left-half`)
   to its front matter and run `.\tools\make-covers.ps1 -Force -Only Name-of-Tract`.
 - **Old addresses**: each file in `redirects/` sends one old address to its new page.
-- **Tract covers**: after adding new tracts, run `powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1`
+- **Covers**: after adding tracts, articles or books, run `powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1`
   from the repo folder. It saves a small page-1 image for each new PDF in `assets/covers/` so tract pages show their
   cover straight away (without it the cover comes from archive.org, which can take several seconds). Commit the new covers.
 - **Audio players**: write `<audio controls preload="none">` so nothing downloads until someone presses play.
-- **Previous / Next** on a post stay within the post's first category (tracts, articles, books, or the speaker).
+- **Previous / Next** on a post stay within the post's first category (tracts, articles, books, or the speaker),
+  or follow the parts in order for an article in a series.
 - **Audio page**: any post with `category: audio` is listed automatically. Titles containing
   "Conference Audio" go under Conferences (newest first); everything else under Speakers (A to Z).
-- **Book pages**: links with `data-lightbox="book"` open in the built-in page viewer (`assets/js/book-viewer.js`).
+- **Book pages**: the pages made by `book.html` open in the built-in page viewer (`assets/js/book-viewer.js`).
 - **Sections**: update the respective `*.md` pages; many layouts live under `_layouts/` and `_includes/`.
 - **Search index**: if you modify collections, ensure `search.json` generation still includes desired fields.
 
