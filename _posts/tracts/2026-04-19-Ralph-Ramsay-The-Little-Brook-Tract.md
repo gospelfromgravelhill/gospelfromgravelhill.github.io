@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Ralph Ramsay - The Little Brook (Tract)"
+title: "Tract - The Little Brook"
 date: 2026-04-19 8:35
-category: articles
+category: tracts
 author: Ralph Ramsay
 ---
 
