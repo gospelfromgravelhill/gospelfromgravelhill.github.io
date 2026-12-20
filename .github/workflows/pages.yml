@@ -30,6 +30,10 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      # Content list for The Gospel from Gravel Hill app (served at /app/catalog.json).
+      - name: Build the app content list
+        run: python3 tools/build_catalog.py . _site/app/catalog.json
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
