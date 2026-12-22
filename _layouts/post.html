@@ -69,11 +69,20 @@ layout: default
       {%- endif %}
     </p>
 
-    {%- if is_tract and tract_language != "English" or is_tract and tract_format != "Tract" %}
+    {%- if is_tract %}
+    {%- if tract_description != "" %}
+    <p class="tract-lead">{{ tract_description }}</p>
+    {%- endif %}
+    {%- if tract_language != "English" or tract_format != "Tract" or tract_topics.size > 0 %}
     <p class="tract-labels">
       {%- if tract_language != "English" %}<span class="tract-tag">{{ tract_language }}</span>{% endif -%}
       {%- if tract_format != "Tract" %}<span class="tract-tag">{{ tract_format }}</span>{% endif -%}
+      {%- for topic in tract_topics %}<a class="tract-tag tract-tag--topic" href="{{ '/tracts/' | relative_url }}?topic={{ topic | url_encode }}" title="More tracts on {{ topic | escape }}">{{ topic }}</a>{% endfor -%}
     </p>
+    {%- endif %}
+    {%- if tract_scripture != "" %}
+    <p class="tract-scripture"><span class="tract-scripture__label">Scripture:</span> {{ tract_scripture }}</p>
+    {%- endif %}
     {%- endif %}
   </header>
 

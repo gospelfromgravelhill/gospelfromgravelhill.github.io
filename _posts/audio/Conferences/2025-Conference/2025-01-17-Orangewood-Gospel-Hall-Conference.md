@@ -123,7 +123,7 @@ These recording were made from the zoom broadcast of the Orangewood Conference, 
 <p>
 🎵 005 - Gospel - Glen Baker - Nicodemus - John 3:1-3 <br>
 <audio controls preload="none">
-  <source src="lhttps://archive.org/download/2025-gospel-conference-audio/2025-01-17%20-%20Orangewood%20Gospel%20Hall%20Conference/2025-01-19%20-%20005%20-%20Gospel%20-%20Glen%20Baker%20-%20Nicodemus%20-%20John%203%201-3.mp3" type="audio/mpeg">
+  <source src="https://archive.org/download/2025-gospel-conference-audio/2025-01-17%20-%20Orangewood%20Gospel%20Hall%20Conference/2025-01-19%20-%20005%20-%20Gospel%20-%20Glen%20Baker%20-%20Nicodemus%20-%20John%203%201-3.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>

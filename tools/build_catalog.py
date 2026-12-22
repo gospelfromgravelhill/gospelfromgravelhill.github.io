@@ -476,6 +476,16 @@ def build(site_root):
     tracts, articles, books, sessions, groups = [], [], [], [], []
     session_by_id = {}
 
+    # Topics, Scripture and descriptions for tracts, made from the tract tracker
+    # (keyed by the tract's address, e.g. "/2026/11/14/Tract-3-Things/").
+    tract_info = {}
+    info_path = os.path.join(site_root, "_data", "tract_info.json")
+    if os.path.exists(info_path):
+        try:
+            tract_info = json.loads(read_text(info_path))
+        except ValueError as err:
+            warnings.append("_data/tract_info.json could not be read: %s" % err)
+
     for post in posts:
         cats = post.categories
         if "tracts" in cats:
@@ -496,6 +506,16 @@ def build(site_root):
                 item["author"] = str(post.fm["author"])
             if post.fm.get("cover_crop"):
                 item["coverCrop"] = str(post.fm["cover_crop"])
+            info = tract_info.get("/" + post.id + "/", {})
+            topics = post.fm.get("topics") or info.get("topics") or []
+            if isinstance(topics, str):
+                topics = [topics]
+            if topics:
+                item["topics"] = [str(t) for t in topics]
+            for key in ("scripture", "description"):
+                value = post.fm.get(key) or info.get(key)
+                if value:
+                    item[key] = str(value)
             tracts.append(item)
         elif "articles" in cats:
             if post.layout == "redirect":

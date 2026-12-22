@@ -8,4 +8,4 @@ pagination:
   enabled: false
 ---
 
-Gospel tracts to read, print and hand out. Search or choose a language, then open any tract to read it on screen or print copies to give away.
+Gospel tracts to read, print and hand out. Search, or choose a topic or language, then open any tract to read it on screen or print copies to give away.

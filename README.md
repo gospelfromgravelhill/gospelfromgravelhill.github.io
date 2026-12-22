@@ -36,6 +36,11 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
   Language comes from "(Spanish)" etc. at the end of the title and format from "Booklet" or "Card" in the title;
   add `language:` or `format:` to a tract's front matter to override. Tracts whose titles match apart from
   anything in brackets are linked to each other as "Also available".
+- **Tract topics, Scripture and descriptions**: kept in `_data/tract_info.json`, made from the tract tracker Sheet.
+  To update it, download the tracker's Tracts sheet as a CSV file and run
+  `python tools/tract_info_from_sheet.py "Tracts.csv"` from the repo folder (rows marked To do or Needs a look are left out).
+  They give the Tract Library its Topic menu, show on each tract page, feed search and the page's description,
+  and go into the app's content list. A tract's own `topics:`, `scripture:` or `description:` front matter overrides them.
 - **Articles library** (`/articles/`): every post with `category: articles` appears automatically, newest first,
   with search and Author / Series menus (`_layouts/article-library.html`, `assets/js/library.js`). Each article needs
   an `author:` line, and its title should start with the author's name ("Author Name - Title").
