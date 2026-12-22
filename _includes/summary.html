@@ -1,12 +1,16 @@
 {%- comment -%}
   Plain-text summary of a post for lists, search and the feed.
   Usage: {% capture s %}{% include summary.html post=item %}{% endcapture %}
-  Uses the post's "description:" if it has one. Otherwise its first paragraph,
+  Uses the post's "description:" if it has one, then a tract's description from
+  _data/tract_info.json. Otherwise its first paragraph,
   except for PDF posts, whose first paragraph is only the "Open the PDF" button.
 {%- endcomment -%}
 {%- assign summary_post = include.post -%}
+{%- assign summary_info = site.data.tract_info[summary_post.url] -%}
 {%- if summary_post.description -%}
 {{ summary_post.description | strip_html | normalize_whitespace }}
+{%- elsif summary_info.description -%}
+{{ summary_info.description | strip_html | normalize_whitespace }}
 {%- elsif summary_post.content contains "pdf-viewer" -%}
 {%- else -%}
 {{ summary_post.excerpt | strip_html | normalize_whitespace }}

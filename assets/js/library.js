@@ -9,7 +9,9 @@
      <ul id="grid-id"> <li data-title data-date data-search data-lang ...> ... </ul>
      <p class="tract-count">   <p class="tract-empty" hidden> ... <button class="tract-empty__clear">
 
-   A menu with data-filter is filled from the cards, most common first.
+   A menu with data-filter is filled from the cards, most common first
+   (data-order="az" for A to Z). A card can have several values for one
+   menu, separated by |, as data-topic="How to Be Saved|Sports" does.
    Choosing a series (a menu named "series") switches the sort to series order.
    The choices are kept in the address, so a filtered view can be shared.
 
@@ -48,7 +50,9 @@
 
 		var items = cards.map(function (card) {
 			var values = {};
-			filters.forEach(function (f) { values[f.name] = card.getAttribute('data-' + f.name) || ''; });
+			filters.forEach(function (f) {
+				values[f.name] = (card.getAttribute('data-' + f.name) || '').split('|').filter(Boolean);
+			});
 			return {
 				el: card,
 				text: normalize(card.getAttribute('data-search')),
@@ -64,8 +68,7 @@
 		filters.forEach(function (select) {
 			var counts = {};
 			items.forEach(function (it) {
-				var v = it.values[select.name];
-				if (v) counts[v] = (counts[v] || 0) + 1;
+				it.values[select.name].forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
 			});
 			var order = select.getAttribute('data-order') === 'az'
 				? function (a, b) { return a.localeCompare(b); }
@@ -110,7 +113,7 @@
 			var shown = 0;
 
 			items.forEach(function (it) {
-				var ok = filters.every(function (f) { return !f.value || it.values[f.name] === f.value; }) &&
+				var ok = filters.every(function (f) { return !f.value || it.values[f.name].indexOf(f.value) !== -1; }) &&
 					terms.every(function (t) { return it.text.indexOf(t) !== -1; });
 				it.el.hidden = !ok;
 				if (ok) shown++;

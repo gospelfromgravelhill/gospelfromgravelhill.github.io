@@ -5,7 +5,7 @@ layout: default
 {%- comment -%}
   Gospel Tract Library (/tracts/).
   Every post in the "tracts" category is listed here as a card, A to Z.
-  Search, the Language and Format menus and sorting are added by
+  Search, the Topic, Language and Format menus and sorting are added by
   assets/js/library.js (shared with the Articles library). Without JavaScript the full list still shows.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
@@ -25,10 +25,17 @@ layout: default
 <form class="tract-tools" role="search" aria-label="Find a tract" data-library="tract-grid" data-noun="tracts" data-default-sort="az" hidden>
   <div class="tract-tools__search">
     <label for="tract-q" class="tract-tools__label">Search tracts</label>
-    <input type="search" id="tract-q" name="q" placeholder="Search by title, language or format" autocomplete="off">
+    <input type="search" id="tract-q" name="q" placeholder="Search by title, topic, Bible verse or language" autocomplete="off">
   </div>
 
   <div class="tract-tools__row">
+    <div class="tract-tools__field">
+      <label for="tract-topic" class="tract-tools__label">Topic</label>
+      <select id="tract-topic" name="topic" data-filter data-order="az">
+        <option value="">All topics</option>
+      </select>
+    </div>
+
     <div class="tract-tools__field">
       <label for="tract-lang" class="tract-tools__label">Language</label>
       <select id="tract-lang" name="lang" data-filter>
@@ -61,13 +68,15 @@ layout: default
 <ul class="tract-grid" id="tract-grid">
   {%- for item in library -%}
     {%- include tract-meta.html post=item -%}
+    {%- assign tract_topics_text = tract_topics | join: " " -%}
     <li class="tract-card"
         data-title="{{ tract_title | escape }}"
         data-lang="{{ tract_language }}"
         data-format="{{ tract_format }}"
+        data-topic="{{ tract_topics | join: '|' | escape }}"
         data-date="{{ item.date | date: '%Y%m%d%H%M' }}"
-        data-search="{{ tract_title | append: ' ' | append: tract_language | append: ' ' | append: tract_format | append: ' ' | append: item.description | append: ' ' | append: item.scripture | downcase | escape }}">
-      <a class="tract-card__link" href="{{ item.url | relative_url }}">
+        data-search="{{ tract_title | append: ' ' | append: tract_language | append: ' ' | append: tract_format | append: ' ' | append: tract_description | append: ' ' | append: tract_scripture | append: ' ' | append: tract_topics_text | downcase | escape }}">
+      <a class="tract-card__link" href="{{ item.url | relative_url }}"{% if tract_description != "" %} title="{{ tract_description | escape }}"{% endif %}>
         <span class="tract-card__cover">
           {%- if tract_cover != "" -%}
           <img src="{{ tract_cover }}" alt="" width="300" height="465" loading="lazy" decoding="async" onerror="this.remove()">

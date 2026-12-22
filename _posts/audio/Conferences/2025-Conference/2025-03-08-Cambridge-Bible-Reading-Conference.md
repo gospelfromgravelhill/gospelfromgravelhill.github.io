@@ -39,7 +39,7 @@ category: 2025conference
 <p>
 🎵 John Meekin - The Throne (Revelation 4) <br>
 <audio controls preload="none">
-  <source src="lhttps://archive.org/download/2025-gospel-conference-audio/2025-03-08%20-%20Cambridge%20Bible%20Reading%20Conference/2025-03-08%20-%20Cambridge%20Bible%20Reading%20Conference%20-%20John%20Meekin%20-%20The%20Throne%20%28Revelation%204%29.mp3" type="audio/mpeg">
+  <source src="https://archive.org/download/2025-gospel-conference-audio/2025-03-08%20-%20Cambridge%20Bible%20Reading%20Conference/2025-03-08%20-%20Cambridge%20Bible%20Reading%20Conference%20-%20John%20Meekin%20-%20The%20Throne%20%28Revelation%204%29.mp3" type="audio/mpeg">
   Your browser does not support the audio element.
 </audio>
 </p>

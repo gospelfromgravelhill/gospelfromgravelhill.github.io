@@ -8,12 +8,19 @@
     tract_format    Tract, Card or Booklet
     tract_pdf       link to the PDF
     tract_cover     link to the cover image (blank if none)
+    tract_topics    list of topics, e.g. ["How to Be Saved", "Sports"] (empty if none)
+    tract_scripture main Bible references, e.g. "Romans 3:23; Acts 16:31" (blank if none)
+    tract_description  one-line description (blank if none)
 
   Usage:  {% include tract-meta.html post=item %}
 
   A tract's front matter can override the language or format:
     language: Spanish
     format: Booklet
+    topics: [How to Be Saved, Sports]
+    scripture: "Romans 3:23; Acts 16:31"
+    description: "One sentence about the tract."
+  Otherwise topics, Scripture and description come from _data/tract_info.json.
 
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
@@ -67,3 +74,14 @@
 	{%- assign tm_after = tm_post.content | split: 'class="pdf-viewer__cover"' | last -%}
 	{%- assign tract_cover = tm_after | split: 'src="' | slice: 1 | first | split: '"' | first -%}
 {%- endif -%}
+
+{%- comment -%}
+  Topics, Scripture and a one-line description: the tract's own front matter
+  (topics: [..], scripture:, description:) first, then _data/tract_info.json,
+  which is made from the tract tracker (tools/tract_info_from_sheet.py).
+{%- endcomment -%}
+{%- assign tm_info = site.data.tract_info[tm_post.url] -%}
+{%- assign tract_topics = tm_post.topics | default: tm_info.topics -%}
+{%- unless tract_topics -%}{%- assign tract_topics = "" | split: "" -%}{%- endunless -%}
+{%- assign tract_scripture = tm_post.scripture | default: tm_info.scripture | default: "" -%}
+{%- assign tract_description = tm_post.description | default: tm_info.description | default: "" -%}
