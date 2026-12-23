@@ -5,6 +5,21 @@ permalink: /404.html
 search_exclude: true
 ---
 
+{%- comment -%}
+  The PDFs used to be stored on this site, at /assets/tracts/, /assets/articles/ and
+  /assets/books/. They are on the Internet Archive now under the same names, so an old
+  link or bookmark to one is sent straight there.
+{%- endcomment -%}
+<script>
+  (function () {
+    var old = /^\/assets\/((?:tracts|articles|books)\/.+\.pdf)$/i.exec(window.location.pathname);
+    if (!old) return;
+    // Two files were renamed when they moved
+    var file = old[1].replace(/(?:%20|\s)+\.pdf$/i, '.pdf').replace('tracts/Victory-', 'tracts/Tract-Victory-');
+    window.location.replace({{ site.archive_url | append: "/" | jsonify }} + file);
+  })();
+</script>
+
 <div class="post-content" style="text-align: center;">
   <h1>404 — Page Not Found</h1>
   <p>Sorry, the page you’re looking for doesn’t exist or has been moved.</p>

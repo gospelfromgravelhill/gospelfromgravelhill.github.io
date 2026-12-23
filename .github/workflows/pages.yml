@@ -25,6 +25,15 @@ jobs:
           ruby-version: '3.3' 
           bundler-cache: true
 
+      # Pictures shown when a tract, article or book is shared. If this step ever fails,
+      # the site still builds and those pages use the sunset picture.
+      - name: Make the share pictures
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pictures"
+          "$RUNNER_TEMP/pictures/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_share_pictures.py
+
       - name: Build Jekyll
         run: bundle exec jekyll build --trace
         env:

@@ -23,6 +23,18 @@
 		{%- assign meta_description = site.data.tract_info[page.url].description -%}
 	{%- endif -%}
 	{%- assign meta_description = meta_description | default: site.description | strip_html | strip_newlines -%}
+	{%- comment -%}
+		Share picture: an "image:" line in the front matter, else the cover picture made for
+		this tract, article or book (tools/make_share_pictures.py), else the sunset picture.
+	{%- endcomment -%}
+	{%- assign share_made = site.data.share_pictures[page.path] -%}
+	{%- if page.image -%}
+		{%- assign share_image = "/assets/img/" | append: page.image | absolute_url -%}
+	{%- elsif share_made -%}
+		{%- assign share_image = share_made | absolute_url -%}
+	{%- else -%}
+		{%- assign share_image = "/assets/img/touring.jpg" | absolute_url -%}
+	{%- endif -%}
 	{%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
 
 	<title>
@@ -54,22 +66,19 @@
 	<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 	{%- endif -%}
 
-	{%- if page.image -%}
-	<meta property="og:image" content="{{ '/assets/img/' | append: page.image | absolute_url }}">
-	{%- else -%}
-	<meta property="og:image" content="{{ '/assets/img/touring.jpg' | absolute_url }}">
-	{%- endif -%}
+	<meta property="og:image" content="{{ share_image }}">
+	{%- if share_made and page.image == nil %}
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Cover of {{ page.title | escape }}">
+	{%- endif %}
 
 	<!-- Twitter / social cards -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="{{ meta_title | escape }}">
 	<meta name="twitter:description" content="{{ meta_description | escape }}">
 
-	{%- if page.image -%}
-	<meta name="twitter:image" content="{{ '/assets/img/' | append: page.image | absolute_url }}">
-	{%- else -%}
-	<meta name="twitter:image" content="{{ '/assets/img/touring.jpg' | absolute_url }}">
-	{%- endif -%}
+	<meta name="twitter:image" content="{{ share_image }}">
 
 	{%- if site.social.twitter -%}
 	<meta name="twitter:site" content="@{{ site.social.twitter }}">

@@ -51,10 +51,14 @@ A structured Jekyll site with sections for **Articles**, **Audio**, **Books**, *
   Run `make-covers.ps1` after adding a book so its cover loads quickly.
 - **Folded cards**: if a tract's cover shows both sides of a fold, add `cover_crop: right-half` (or `left-half`)
   to its front matter and run `.\tools\make-covers.ps1 -Force -Only Name-of-Tract`.
-- **Old addresses**: each file in `redirects/` sends one old address to its new page.
+- **Old addresses**: each file in `redirects/` sends one old address to its new page. Old PDF addresses
+  (`/assets/tracts/...pdf` and so on) are sent to the Internet Archive by `404.html`.
 - **Covers**: after adding tracts, articles or books, run `powershell -ExecutionPolicy Bypass -File .\tools\make-covers.ps1`
   from the repo folder. It saves a small page-1 image for each new PDF in `assets/covers/` so tract pages show their
   cover straight away (without it the cover comes from archive.org, which can take several seconds). Commit the new covers.
+- **Share pictures**: the publish workflow makes a picture for each tract, article and book (its cover beside its title),
+  which shows when someone shares the link. They come from the covers, so a new post needs only its cover. They aren't
+  stored in the repo; to see them, run `python tools/make_share_pictures.py` (needs `pip install pillow`).
 - **Audio players**: write `<audio controls preload="none">` so nothing downloads until someone presses play.
 - **Previous / Next** on a post stay within the post's first category (tracts, articles, books, or the speaker),
   or follow the parts in order for an article in a series.
