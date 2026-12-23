@@ -6,7 +6,7 @@ category: 2025conference
 ---
 
 
-This Bible Reading was held and recorded by the [Augusta Gospel Hall](http://augustagospelhall.com/) These Audio Files are made from the Zoom Broadcast
+This Bible Reading was held and recorded by the [Augusta Gospel Hall](https://augustagospelhall.com/) These Audio Files are made from the Zoom Broadcast
 
 <br>
 

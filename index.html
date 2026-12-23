@@ -1,11 +1,99 @@
 ---
 layout: default
 title: The Gospel from Gravel Hill
+description: "The good news of the Lord Jesus Christ: gospel tracts, messages, articles and books, free to read, listen to and share."
 ---
 
-<div class="post-content">
+{%- comment -%}
+  Home page: a welcome and "start here" for first-time visitors, then topics,
+  the four sections, the newest additions, and how the site began.
+  Styles are in _sass/modules/_home.scss.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
 
-  <h2>The Gospel from Gravel Hill</h2>
+{%- assign home_tracts = site.categories.tracts | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign home_articles = site.categories.articles | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign home_books = site.categories.books | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign home_audio = site.posts | where_exp: "p", "p.path contains '_posts/audio/'" | where_exp: "p", "p.layout != 'redirect'" -%}
+
+<section class="home-welcome" aria-labelledby="home-welcome">
+  <h2 id="home-welcome">Good news for you</h2>
+  <blockquote class="home-verse">
+    <p>“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.”</p>
+    <cite>John 3:16</cite>
+  </blockquote>
+  <p class="home-welcome__text">This site is here to share the gospel of the Lord Jesus Christ. Everything is free to read, listen to and pass on.</p>
+</section>
+
+{%- comment -%} The three tracts a new visitor sees first. Change the addresses here to feature others. {%- endcomment -%}
+{%- assign start_urls = "/2026/12/12/Tract-Four-Steps-to-Life/|/2026/12/12/Tract-Can-I-Be-Forgiven/|/2026/12/12/Tract-Can-We-Be-Sure/" | split: "|" %}
+<section class="home-start" aria-labelledby="home-start">
+  <h2 id="home-start">New here? Start with one of these</h2>
+  <ul class="home-start__list">
+    {%- for start_url in start_urls -%}
+      {%- assign item = home_tracts | where: "url", start_url | first -%}
+      {%- if item -%}
+      {%- include tract-meta.html post=item %}
+    <li>
+      <a class="home-start__card" href="{{ item.url | relative_url }}">
+        {%- if tract_cover != "" %}
+        <img src="{{ tract_cover }}" alt="" width="90" height="140" loading="lazy">
+        {%- endif %}
+        <span class="home-start__words">
+          <strong>{{ tract_title }}</strong>
+          <span>{{ tract_description }}</span>
+        </span>
+      </a>
+    </li>
+      {%- endif -%}
+    {%- endfor %}
+  </ul>
+  <p class="home-more"><a href="{{ '/tracts/?topic=How+to+Be+Saved' | relative_url }}">More on how to be saved &rarr;</a></p>
+</section>
+
+<section class="home-topics" aria-labelledby="home-topics">
+  <h2 id="home-topics">What’s on your mind?</h2>
+  <ul class="home-topics__list">
+    <li><a href="{{ '/tracts/?topic=Assurance' | relative_url }}">Can I be sure of heaven?</a></li>
+    <li><a href="{{ '/tracts/?topic=Sin+and+Forgiveness' | relative_url }}">Can I be forgiven?</a></li>
+    <li><a href="{{ '/tracts/?topic=Death+and+Eternity' | relative_url }}">What happens after death?</a></li>
+    <li><a href="{{ '/tracts/?topic=The+Cross' | relative_url }}">Why did Jesus die?</a></li>
+    <li><a href="{{ '/tracts/?topic=The+Bible' | relative_url }}">Can I trust the Bible?</a></li>
+    <li><a href="{{ '/tracts/?topic=Christ%27s+Return' | relative_url }}">Is Jesus coming back?</a></li>
+    <li><a href="{{ '/tracts/?topic=Testimony' | relative_url }}">Stories of people who were saved</a></li>
+    <li><a href="{{ '/tracts/?topic=For+Children' | relative_url }}">Something for children</a></li>
+  </ul>
+</section>
+
+<section class="home-sections" aria-labelledby="home-sections">
+  <h2 id="home-sections">Explore the site</h2>
+  <ul class="home-sections__list">
+    <li><a href="{{ '/tracts/' | relative_url }}"><strong>Tracts</strong><span>{{ home_tracts.size }} to read and share, in several languages</span></a></li>
+    <li><a href="{{ '/audio/' | relative_url }}"><strong>Audio</strong><span>Gospel messages and conference recordings</span></a></li>
+    <li><a href="{{ '/articles/' | relative_url }}"><strong>Articles</strong><span>{{ home_articles.size }} articles and teaching series</span></a></li>
+    <li><a href="{{ '/books/' | relative_url }}"><strong>Books</strong><span>Whole books to read, and some to listen to</span></a></li>
+  </ul>
+  <p class="home-more">Questions? <a href="{{ '/contact/' | relative_url }}">Write to us</a>. We would be glad to hear from you.</p>
+</section>
+
+<section class="home-recent" aria-labelledby="home-recent">
+  <h2 class="home-recent__title" id="home-recent">Newly added</h2>
+  <ul class="home-recent__list">
+    {%- for post in home_audio limit: 2 %}
+    <li class="home-recent__item"><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="home-recent__cat">Audio</span></li>
+    {%- endfor -%}
+    {%- for post in home_articles limit: 2 %}
+    <li class="home-recent__item"><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="home-recent__cat">Article</span></li>
+    {%- endfor -%}
+    {%- for post in home_tracts limit: 2 %}
+    <li class="home-recent__item"><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: "Tract - " }}</a> <span class="home-recent__cat">Tract</span></li>
+    {%- endfor %}
+  </ul>
+  <p class="home-more"><a href="{{ '/recent/' | relative_url }}">Everything new &rarr;</a></p>
+</section>
+
+<section class="home-story post-content" aria-labelledby="home-story">
+  <h2 id="home-story">How this site began</h2>
 
   <p>From 2012 to 2025, "The Glorious Gospel" Website stood as a faithful online witness to the beauty and truth of the gospel message.</p>
 
@@ -24,26 +112,5 @@ title: The Gospel from Gravel Hill
   [27] To God only wise, be glory through Jesus Christ for ever. Amen.
 </p>
 
-</div>
-
-<br>
-<hr>
-<br>
-
-<section class="home-recent">
-  <h2 class="home-recent__title">Recent Posts</h2>
-  <ul class="home-recent__list">
-    {%- assign recent = site.posts | slice: 0, 5 -%}
-    {%- for post in recent -%}
-      <li class="home-recent__item">
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      </li>
-    {%- endfor -%}
-  </ul>
-  <p class="home-recent__more">
-    <a href="{{ '/articles/' | relative_url }}">Articles</a> •
-    <a href="{{ '/audio/' | relative_url }}">Audio</a> •
-    <a href="{{ '/books/' | relative_url }}">Books</a>
-  </p>
+  <p class="home-more"><a href="{{ '/about/' | relative_url }}">More about this site &rarr;</a></p>
 </section>

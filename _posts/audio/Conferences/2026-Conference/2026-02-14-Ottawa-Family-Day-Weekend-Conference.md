@@ -6,7 +6,7 @@ category: [2026conference, davidzuidema, brodythibodeau]
 slug: 2026-02-14-Ottawa-Family-Day-Weekend-Conference
 ---
 
-These Audio files were created from Zoom Broadcast done by the [Ottawa Gospel Hall](http://ottawagospelhall.com/) <br>
+These Audio files were created from Zoom Broadcast done by the [Ottawa Gospel Hall](https://www.ottawagospelhall.com/) <br>
 
 <h3>Day 1</h3>
 
