@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Tract - Bête à bon Dieu (French)"
+title: "Tract - Bête à bon Dieu"
 date: 2026-12-12 23:39
 category: tracts
 ---

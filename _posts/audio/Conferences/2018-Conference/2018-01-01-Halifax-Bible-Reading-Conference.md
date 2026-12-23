@@ -5,7 +5,7 @@ date: 2026-01-23
 category: 2018conference
 ---
 
-These Audio files were created and edited by the [North Street Gospel Hall](http://northstreetgospelhall.org/) <br>
+These Audio files were created and edited by the [North Street Gospel Hall](https://www.northstreetgospelhall.com/) <br>
 
 <p style="text-align:center;">
   <a href="https://archive.org/download/2018-gospel-conference-audio/2018%20-%20Halifax%20NS%20Bible%20Reading%20Conference%20-%20Philippians/Outline-of-Study-767x1024.png">

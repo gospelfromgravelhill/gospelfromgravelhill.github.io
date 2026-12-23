@@ -5,7 +5,7 @@ date: 2026-01-21
 category: 2016conference
 ---
 
-These Audio files were created and edited by the [Sussex Gospel Hall](http://sussexgospelhall.com/) <br>
+These Audio files were created and edited by the [Sussex Gospel Hall](https://sussexgospelhall.com/) <br>
 
 
 <p>
