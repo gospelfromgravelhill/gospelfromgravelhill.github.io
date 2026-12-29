@@ -1,10 +1,14 @@
 name: CI
 
-# Checks that the site builds before a pull request is merged.
+# Checks a pull request before it is merged: the posts have what they need, their files are
+# on archive.org, the tools work, and the site builds with its covers and share pictures.
 # Pushes to main are built by the deploy workflow (pages.yml), so they aren't built twice.
 on:
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -12,6 +16,23 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check new and changed posts
+        run: python3 tools/check_content.py --since HEAD^1
+
+      - name: Test the tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pictures"
+          "$RUNNER_TEMP/pictures/bin/pip" install --quiet pillow pypdfium2
+          "$RUNNER_TEMP/pictures/bin/python" tools/tests/test_tools.py
+
+      - name: Make covers and share pictures
+        timeout-minutes: 20
+        run: |
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_share_pictures.py
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -20,3 +41,6 @@ jobs:
 
       - name: Build site
         run: bundle exec jekyll build --trace
+
+      - name: Build the app content list
+        run: python3 tools/build_catalog.py . _site/app/catalog.json

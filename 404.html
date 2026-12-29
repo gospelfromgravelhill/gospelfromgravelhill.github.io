@@ -6,13 +6,13 @@ search_exclude: true
 ---
 
 {%- comment -%}
-  The PDFs used to be stored on this site, at /assets/tracts/, /assets/articles/ and
-  /assets/books/. They are on the Internet Archive now under the same names, so an old
+  The PDFs, recordings and comic-book files used to be stored on this site, at /assets/tracts/, /assets/articles/,
+  /assets/books/ and /assets/audio/. They are on the Internet Archive now under the same names, so an old
   link or bookmark to one is sent straight there.
 {%- endcomment -%}
 <script>
   (function () {
-    var old = /^\/assets\/((?:tracts|articles|books)\/.+\.pdf)$/i.exec(window.location.pathname);
+    var old = /^\/assets\/((?:tracts|articles|books|audio)\/.+\.(?:pdf|mp3|cbz))$/i.exec(window.location.pathname);
     if (!old) return;
     // Two files were renamed when they moved
     var file = old[1].replace(/(?:%20|\s)+\.pdf$/i, '.pdf').replace('tracts/Victory-', 'tracts/Tract-Victory-');

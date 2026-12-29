@@ -12,7 +12,7 @@ layout: default
     speaker's next message, and so on. Redirect posts are skipped.
   - Articles in a series (series: and part: in the front matter) show a box
     listing every part, and Previous / Next follow the parts in order.
-  - Tracts, articles and books get a link back to their library page.
+  - Tracts, articles, books and charts get a link back to their library page.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
 
@@ -46,6 +46,8 @@ layout: default
     <p class="tract-back"><a href="{{ '/articles/' | relative_url }}">&larr; Back to the articles</a></p>
     {%- elsif page.categories contains "books" %}
     <p class="tract-back"><a href="{{ '/books/' | relative_url }}">&larr; Back to the books</a></p>
+    {%- elsif page.categories contains "charts" %}
+    <p class="tract-back"><a href="{{ '/charts/' | relative_url }}">&larr; Back to the charts</a></p>
     {%- endif %}
     <h1 class="postTitle">{{ page.title }}</h1>
 
@@ -58,6 +60,9 @@ layout: default
       {%- if audio_count > 0 %}
         <span class="meta__sep" aria-hidden="true">·</span>
         Audio{% if audio_count > 1 %} · {{ audio_count }} messages{% endif %}
+      {%- elsif page.categories contains "charts" %}
+        <span class="meta__sep" aria-hidden="true">·</span>
+        Chart
       {%- elsif content contains "pdf-viewer" %}
         <span class="meta__sep" aria-hidden="true">·</span>
         PDF

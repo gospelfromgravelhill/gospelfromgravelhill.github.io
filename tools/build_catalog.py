@@ -473,7 +473,7 @@ def build(site_root):
     warnings = ["file name has an impossible date (front matter date used): " + p.path
                 for p in posts if p.bad_file_date]
 
-    tracts, articles, books, sessions, groups = [], [], [], [], []
+    tracts, articles, books, charts, sessions, groups = [], [], [], [], [], []
     session_by_id = {}
 
     # Topics, Scripture and descriptions for tracts, made from the tract tracker
@@ -540,6 +540,27 @@ def build(site_root):
             if post.fm.get("cover_crop"):
                 item["coverCrop"] = str(post.fm["cover_crop"])
             articles.append(item)
+        elif "charts" in cats:
+            if post.layout == "redirect":
+                continue
+            chart = str(post.fm.get("chart_file") or "")
+            if not chart:
+                warnings.append("chart without chart_file: " + post.path)
+                continue
+            author = str(post.fm.get("author") or "")
+            item = {
+                "id": post.id, "title": strip_author_prefix(post.title, author), "author": author,
+                "date": post.iso_date, "sort": post.sort_key, "url": post.url,
+                "file": site.archive_file_url(chart),
+                "kind": "pdf" if chart.lower().endswith(".pdf") else "image",
+            }
+            cover = "/assets/covers/" + os.path.splitext(chart)[0] + ".jpg"
+            if cover in site.static_files:
+                item["cover"] = site.absolute(cover)
+            for key in ("scripture", "description"):
+                if post.fm.get(key):
+                    item[key] = str(post.fm[key])
+            charts.append(item)
         elif "books" in cats:
             fm = post.fm
             bits = post.title.split(" - ", 1)
@@ -631,6 +652,7 @@ def build(site_root):
     tracts.sort(key=lambda t: t["title"].lower())
     articles.sort(key=lambda a: a["sort"], reverse=True)
     books.sort(key=lambda b: b["title"].lower())
+    charts.sort(key=lambda c: c["sort"], reverse=True)
     groups.sort(key=lambda g: g["title"].lower())
 
     recent = []
@@ -663,6 +685,7 @@ def build(site_root):
         "tracts": tracts,
         "articles": articles,
         "books": books,
+        "charts": charts,
         "audioGroups": groups,
         "audioSessions": sessions,
         "recent": [{"kind": k, "id": i} for _s, k, i in recent[:30]],

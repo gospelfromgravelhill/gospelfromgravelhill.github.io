@@ -1,10 +1,16 @@
 <div class="header {% if site.header == "large" %}header--large{% endif %}">
     <div class="container">
-        <h1 class="logo">
+        {%- comment -%}
+            The site name is the main heading only on the pages that have no heading of
+            their own; everywhere else that is the page's title.
+        {%- endcomment -%}
+        {%- assign logo_tag = "div" -%}
+        {%- if page.url == "/" or page.url == "/about/" -%}{%- assign logo_tag = "h1" -%}{%- endif %}
+        <{{ logo_tag }} class="logo">
             <a href="{{ '/' | relative_url }}">
                 {{ site.title }}
             </a>
-        </h1>
+        </{{ logo_tag }}>
 
         <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -15,6 +21,8 @@
         <nav class="nav-collapse" id="site-nav" aria-label="Main">
             <ul class="noList">
                 {%- for link in site.navigation -%}
+                    {%- comment -%} "needs:" hides a section's link until it has a post {%- endcomment -%}
+                    {%- if link.needs and site.categories[link.needs] == nil -%}{%- continue -%}{%- endif -%}
                     {%- assign current = nil -%}
 
                     {%- if link.url == '/' -%}

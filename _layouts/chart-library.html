@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Charts page (/charts/): every post in the "charts" category as a card, newest first.
+  The page, its menu link, its card on the Home page and its section on the Recent page
+  all appear by themselves once the first chart is posted.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+
+{%- assign charts = site.categories.charts | where_exp: "p", "p.layout != 'redirect'" -%}
+
+<header class="post-header">
+  <h1 class="post-title">{{ page.title }}</h1>
+</header>
+
+{%- if content != "" %}
+<div class="section-intro">
+  {{ content }}
+</div>
+{%- endif %}
+
+{%- if charts.size == 0 or charts == nil %}
+<p>Charts will be added here.</p>
+{%- else %}
+<ul class="tract-grid chart-grid">
+  {%- for item in charts -%}
+    {%- include chart-card.html post=item -%}
+  {%- endfor %}
+</ul>
+{%- endif %}

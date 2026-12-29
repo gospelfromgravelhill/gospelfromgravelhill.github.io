@@ -1,0 +1,31 @@
+{%- comment -%}
+  A chart page. Everything comes from the chart's front matter, so a chart post is just:
+
+    ---
+    layout: post
+    title: "Chart Title"                 ("Author Name - Chart Title" if it has an author)
+    date: 2027-01-15 09:00
+    category: charts
+    chart_file: charts/Chart-Title.pdf   (a .pdf, or a picture: .jpg .png .webp .gif)
+    author: Author Name                  (optional)
+    scripture: "Daniel 9:24-27"          (optional)
+    description: "One sentence."         (optional: written for you if left out)
+    ---
+    {% include chart.html %}
+
+  python tools/new_post.py writes this for you. Anything after the include shows below the chart.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- include chart-meta.html post=page -%}
+<div class="chart-viewer">
+	<a class="chart-viewer__picture" href="{{ chart_url }}" target="_blank" rel="noopener">
+		<img src="{% if chart_kind == 'PDF' %}{{ chart_cover | escape }}{% else %}{{ chart_url }}{% endif %}" alt="{{ chart_title | escape }}, chart" onerror="this.parentNode.remove()">
+	</a>
+	{%- if page.scripture %}
+	<p class="tract-scripture"><span class="tract-scripture__label">Scripture:</span> {{ page.scripture }}</p>
+	{%- endif %}
+	<p class="pdf-viewer__actions">
+		<a class="button pdf-viewer__open" href="{{ chart_url }}" target="_blank" rel="noopener">Open the chart</a>
+		<span class="pdf-viewer__hint">Opens full size in a new tab, where you can zoom in, save or print it.</span>
+	</p>
+</div>

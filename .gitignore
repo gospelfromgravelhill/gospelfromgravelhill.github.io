@@ -21,3 +21,6 @@ node_modules/
 # Share pictures, made by the publish workflow (tools/make_share_pictures.py)
 assets/share/
 _data/share_pictures.json
+
+# Python
+__pycache__/

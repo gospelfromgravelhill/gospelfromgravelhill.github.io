@@ -96,12 +96,9 @@ layout: default
 {%- if recent_charts.size > 0 %}
 <section class="recent-section" aria-labelledby="recent-charts">
   <h2 id="recent-charts">Charts</h2>
-  <ul class="post-list">
-    {%- for post in recent_charts limit: 4 %}
-    <li>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </li>
+  <ul class="tract-grid chart-grid recent-grid">
+    {%- for item in recent_charts limit: 4 -%}
+      {%- include chart-card.html post=item -%}
     {%- endfor %}
   </ul>
   <p class="recent-more"><a href="{{ '/charts/' | relative_url }}">All charts &rarr;</a></p>

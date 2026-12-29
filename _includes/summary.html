@@ -11,7 +11,7 @@
 {{ summary_post.description | strip_html | normalize_whitespace }}
 {%- elsif summary_info.description -%}
 {{ summary_info.description | strip_html | normalize_whitespace }}
-{%- elsif summary_post.content contains "pdf-viewer" -%}
+{%- elsif summary_post.content contains "pdf-viewer" or summary_post.content contains "chart-viewer" -%}
 {%- else -%}
 {{ summary_post.excerpt | strip_html | normalize_whitespace }}
 {%- endif -%}

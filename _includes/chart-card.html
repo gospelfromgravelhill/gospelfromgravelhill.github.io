@@ -1,0 +1,17 @@
+{%- comment -%}
+  One chart as a card. Used by the Charts and Recent pages.
+  Usage:  {% include chart-card.html post=item %}
+{%- endcomment -%}
+{%- include chart-meta.html post=include.post %}
+  <li class="tract-card chart-card">
+    <a class="tract-card__link" href="{{ include.post.url | relative_url }}">
+      <span class="tract-card__cover">
+        <img src="{{ chart_cover | escape }}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+      </span>
+      <span class="tract-card__title">{{ chart_title }}</span>
+    </a>
+    {%- if chart_author != "" %}
+    <p class="book-card__author">{{ chart_author }}</p>
+    {%- endif %}
+    <p class="tract-card__meta"><span class="tract-tag">{{ chart_kind }}</span></p>
+  </li>

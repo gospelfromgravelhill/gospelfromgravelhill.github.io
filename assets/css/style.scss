@@ -42,7 +42,7 @@
 		height: 100%;
 	}
 
-	.header h1.logo {
+	.header .logo {
 		float: none;
 		flex: 1 1 auto;
 		min-width: 0;
@@ -64,7 +64,7 @@
 
 /* Desktop: keep the long title on one line where it fits */
 @media (min-width: 800px) {
-	.header h1.logo {
+	.header .logo {
 		font-size: clamp(2rem, 4.6vw, 3.25rem);
 		letter-spacing: -0.04em;
 	}
@@ -476,10 +476,10 @@ textarea:focus {
    ========================================================= */
 
 html[data-theme="light"] .header {
-	background-image: url("../img/touring-bright.jpg");
+	background-image: url("../img/touring-bright.webp");
 
 	// Faint shadow so the white title and menu stay readable over the bright sky
-	h1.logo a,
+	.logo a,
 	.nav-collapse a {
 		text-shadow:
 			0 1px 3px rgba(0, 0, 0, 0.55),
@@ -488,7 +488,7 @@ html[data-theme="light"] .header {
 }
 
 html[data-theme="dark"] .header {
-	background-image: url("../img/touring.jpg");
+	background-image: url("../img/touring.webp");
 }
 
 
