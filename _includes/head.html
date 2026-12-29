@@ -22,10 +22,14 @@
 		{%- comment -%} A tract's one-line description from the tract tracker (_data/tract_info.json) {%- endcomment -%}
 		{%- assign meta_description = site.data.tract_info[page.url].description -%}
 	{%- endif -%}
+	{%- if meta_description == nil -%}
+		{%- capture meta_description -%}{%- include auto-description.html -%}{%- endcapture -%}
+		{%- assign meta_description = meta_description | normalize_whitespace -%}
+	{%- endif -%}
 	{%- assign meta_description = meta_description | default: site.description | strip_html | strip_newlines -%}
 	{%- comment -%}
 		Share picture: an "image:" line in the front matter, else the cover picture made for
-		this tract, article or book (tools/make_share_pictures.py), else the sunset picture.
+		this tract, article, book, chart or audio page (tools/make_share_pictures.py), else the sunset picture.
 	{%- endcomment -%}
 	{%- assign share_made = site.data.share_pictures[page.path] -%}
 	{%- if page.image -%}
@@ -70,7 +74,7 @@
 	{%- if share_made and page.image == nil %}
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:alt" content="Cover of {{ page.title | escape }}">
+	<meta property="og:image:alt" content="{% unless page.path contains '_posts/audio/' or page.categories contains 'charts' %}Cover of {% endunless %}{{ page.title | escape }}">
 	{%- endif %}
 
 	<!-- Twitter / social cards -->

@@ -196,7 +196,7 @@ HEADER STYLING
 
 .header {
 	background-color: $background-color;
-	background-image: url("../img/touring.jpg");
+	background-image: url("../img/touring.webp");
 	background-size: cover;
 	background-position: center center;
 	color: white;
@@ -208,7 +208,7 @@ HEADER STYLING
 		max-width: 100%;
 	}
 
-	h1 {
+	.logo {
 		margin: 0;
 		float: left;
 		padding-left: 2rem;

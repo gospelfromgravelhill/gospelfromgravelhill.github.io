@@ -1,14 +1,11 @@
 ---
-layout: category
+layout: chart-library
 title: Charts
 category: charts
 permalink: /charts/
+description: Charts on Scripture and doctrine, free to view, print and share.
 pagination:
-  enabled: true
-  collection: posts
-  category: charts
-  per_page: 20
-  permalink: /page:num/
+  enabled: false
 ---
 
-Charts on Scripture and doctrine.
+Charts on Scripture and doctrine. Open one to see it full size, save it or print it.

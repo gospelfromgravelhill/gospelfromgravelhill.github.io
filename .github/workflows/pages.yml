@@ -25,13 +25,28 @@ jobs:
           ruby-version: '3.3' 
           bundler-cache: true
 
-      # Pictures shown when a tract, article or book is shared. If this step ever fails,
-      # the site still builds and those pages use the sunset picture.
+      # Covers made on earlier runs, so each new post's cover is only fetched from archive.org once.
+      - name: Get the covers made last time
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/covers
+          key: covers-${{ github.run_id }}
+          restore-keys: covers-
+
+      # A small cover for any tract, article, book or chart that has none in assets/covers/,
+      # then the picture shown when a page is shared. If either step ever fails, the site still
+      # builds: covers come from archive.org, and pages share the sunset picture.
+      - name: Make covers for new posts
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pictures"
+          "$RUNNER_TEMP/pictures/bin/pip" install --quiet pillow pypdfium2
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py --keep "$RUNNER_TEMP/covers"
+
       - name: Make the share pictures
         continue-on-error: true
         run: |
-          python3 -m venv "$RUNNER_TEMP/pictures"
-          "$RUNNER_TEMP/pictures/bin/pip" install --quiet pillow
           "$RUNNER_TEMP/pictures/bin/python" tools/make_share_pictures.py
 
       - name: Build Jekyll

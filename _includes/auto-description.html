@@ -1,0 +1,54 @@
+{%- comment -%}
+  The one-line description search engines and shared links show, for a page that has
+  no "description:" of its own. Written from what the post already says, so nothing
+  needs filling in. Only conference pages mention the date.
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- if page.layout == "post" -%}
+	{%- assign ad_title = page.title -%}
+	{%- if page.author -%}
+		{%- assign ad_start = page.author | append: " - " -%}
+		{%- assign ad_title = ad_title | remove_first: ad_start -%}
+	{%- endif -%}
+	{%- capture ad_by -%}{% if page.author %} by {{ page.author }}{% endif %}{%- endcapture -%}
+	{%- if page.categories contains "tracts" -%}
+		“{{ ad_title | remove_first: "Tract - " }}”: a gospel tract, free to read, print and share.
+	{%- elsif page.categories contains "articles" -%}
+		“{{ ad_title }}”: an article{{ ad_by }}, free to read, print and share.
+	{%- elsif page.categories contains "books" -%}
+		“{{ ad_title }}”: a book{{ ad_by }}, free to read.
+	{%- elsif page.categories contains "charts" -%}
+		“{{ ad_title }}”: a Bible chart{{ ad_by }}{% if page.scripture %} on {{ page.scripture | replace: ";", "," }}{% endif %}, free to view, print and share.
+	{%- elsif page.path contains "_posts/audio/" -%}
+		{%- assign ad_count = page.content | split: "<audio" | size | minus: 1 -%}
+		{%- capture ad_heard -%}{% if ad_count > 1 %}{{ ad_count }} recordings{% elsif ad_count == 1 %}a recording{% else %}recordings{% endif %}{%- endcapture -%}
+		{%- assign ad_when = "" -%}
+		{%- assign ad_dash = page.title | slice: 10, 3 -%}
+		{%- assign ad_num = page.title | slice: 0, 4 | plus: 0 -%}
+		{%- if ad_dash == " - " and ad_num > 1900 -%}
+			{%- assign ad_day = page.title | slice: 0, 10 -%}
+			{%- assign ad_cut = ad_day | append: " - " -%}
+			{%- assign ad_title = page.title | remove_first: ad_cut -%}
+			{%- if page.path contains "/Conferences/" -%}
+				{%- assign ad_md = ad_day | slice: 4, 6 -%}
+				{%- if ad_md == "-01-01" -%}
+					{%- assign ad_when = ad_num | prepend: ", " -%}
+				{%- else -%}
+					{%- assign ad_when = ad_day | date: ", %B %Y" -%}
+				{%- endif -%}
+			{%- endif -%}
+		{%- endif -%}
+		{%- assign ad_bits = ad_title | split: " - " -%}
+		{%- if page.title contains "Conference Audio" -%}
+			Recordings from gospel hall conferences in {{ page.title | remove: "Conference Audio" | strip }}, free to listen to.
+		{%- elsif page.categories contains "audio" and page.title contains " Messages" -%}
+			Recorded messages from {{ page.title | remove: " Messages" | strip }}, free to listen to.
+		{%- elsif page.path contains "/Conferences/" or ad_bits.size < 2 -%}
+			{{ ad_title }}{{ ad_when }}: {{ ad_heard }}, free to listen to.
+		{%- else -%}
+			{%- assign ad_who = ad_bits | first -%}
+			{%- assign ad_cut = ad_who | append: " - " -%}
+			“{{ ad_title | remove_first: ad_cut }}” by {{ ad_who }}: {{ ad_heard }}, free to listen to.
+		{%- endif -%}
+	{%- endif -%}
+{%- endif -%}

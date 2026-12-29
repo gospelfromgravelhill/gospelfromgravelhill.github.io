@@ -73,6 +73,11 @@ navigation:
   - title: "Books"
     url: "/books/"
 
+  # Shows once the first chart is posted
+  - title: "Charts"
+    url: "/charts/"
+    needs: "charts"
+
   - title: "Contact"
     url: "/contact/"
 

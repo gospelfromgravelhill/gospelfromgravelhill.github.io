@@ -14,6 +14,7 @@ description: "The good news of the Lord Jesus Christ: gospel tracts, messages, a
 {%- assign home_tracts = site.categories.tracts | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign home_articles = site.categories.articles | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign home_books = site.categories.books | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign home_charts = site.categories.charts | where_exp: "p", "p.layout != 'redirect'" -%}
 {%- assign home_audio = site.posts | where_exp: "p", "p.path contains '_posts/audio/'" | where_exp: "p", "p.layout != 'redirect'" -%}
 
 <section class="home-welcome" aria-labelledby="home-welcome">
@@ -72,6 +73,9 @@ description: "The good news of the Lord Jesus Christ: gospel tracts, messages, a
     <li><a href="{{ '/audio/' | relative_url }}"><strong>Audio</strong><span>Gospel messages and conference recordings</span></a></li>
     <li><a href="{{ '/articles/' | relative_url }}"><strong>Articles</strong><span>{{ home_articles.size }} articles and teaching series</span></a></li>
     <li><a href="{{ '/books/' | relative_url }}"><strong>Books</strong><span>Whole books to read, and some to listen to</span></a></li>
+    {%- if home_charts.size > 0 %}
+    <li><a href="{{ '/charts/' | relative_url }}"><strong>Charts</strong><span>Scripture and doctrine set out at a glance</span></a></li>
+    {%- endif %}
   </ul>
   <p class="home-more">Questions? <a href="{{ '/contact/' | relative_url }}">Write to us</a>. We would be glad to hear from you.</p>
 </section>
@@ -87,6 +91,9 @@ description: "The good news of the Lord Jesus Christ: gospel tracts, messages, a
     {%- endfor -%}
     {%- for post in home_tracts limit: 2 %}
     <li class="home-recent__item"><a href="{{ post.url | relative_url }}">{{ post.title | remove_first: "Tract - " }}</a> <span class="home-recent__cat">Tract</span></li>
+    {%- endfor -%}
+    {%- for post in home_charts limit: 2 %}
+    <li class="home-recent__item"><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="home-recent__cat">Chart</span></li>
     {%- endfor %}
   </ul>
   <p class="home-more"><a href="{{ '/recent/' | relative_url }}">Everything new &rarr;</a></p>

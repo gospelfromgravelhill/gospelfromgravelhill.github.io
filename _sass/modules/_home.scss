@@ -165,6 +165,19 @@ html[data-theme="dark"] :is(.home-start__list, .home-sections__list) strong {
 	}
 }
 
+// A fifth card (Charts) joins once the first chart is posted
+@media (min-width: 800px) {
+	.home-sections__list:has(> li:nth-child(5)) {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
+@media (max-width: 799px) {
+	.home-sections__list > li:nth-child(5):last-child {
+		grid-column: 1 / -1;
+	}
+}
+
 .home-recent {
 	margin-bottom: 2.75rem;
 }

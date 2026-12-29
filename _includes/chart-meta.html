@@ -1,0 +1,39 @@
+{%- comment -%}
+  Works out a chart's display details from its front matter. Used by the Charts
+  page, the Recent page and chart pages (_includes/chart.html). Sets:
+
+    chart_title   title without "Author - " at the start
+    chart_author  the author: line (blank if none)
+    chart_url     link to the chart itself
+    chart_kind    PDF or Picture
+    chart_cover   small picture: assets/covers/charts/<file name>.jpg if there is one
+                  (made when the site is published, by tools/make_covers.py). Otherwise the
+                  chart itself for a picture, or page 1 from archive.org for a PDF
+
+  Usage:  {% include chart-meta.html post=item %}
+  Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
+{%- endcomment -%}
+{%- assign cm_post = include.post -%}
+{%- assign chart_author = cm_post.author | default: "" -%}
+{%- assign chart_title = cm_post.title -%}
+{%- if chart_author != "" -%}
+	{%- assign cm_start = chart_author | append: " - " -%}
+	{%- assign chart_title = cm_post.title | remove_first: cm_start | strip -%}
+{%- endif -%}
+{%- assign cm_file = cm_post.chart_file | default: "" -%}
+{%- assign cm_ext = cm_file | split: "." | last -%}
+{%- assign cm_end = "." | append: cm_ext -%}
+{%- assign cm_base = cm_file | remove: cm_end -%}
+{%- assign chart_url = site.archive_url | append: "/" | append: cm_file -%}
+{%- assign cm_lower = cm_ext | downcase -%}
+{%- assign cm_local = "/assets/covers/" | append: cm_base | append: ".jpg" -%}
+{%- assign cm_found = site.static_files | where: "path", cm_local | first -%}
+{%- if cm_lower == "pdf" -%}
+	{%- assign chart_kind = "PDF" -%}
+	{%- assign cm_name = cm_base | split: "/" | last -%}
+	{%- assign chart_cover = site.archive_url | append: "/" | append: cm_base | append: "_jp2.zip/" | append: cm_name | append: "_jp2%2F" | append: cm_name | append: "_0000.jp2&ext=jpg" -%}
+{%- else -%}
+	{%- assign chart_kind = "Picture" -%}
+	{%- assign chart_cover = chart_url -%}
+{%- endif -%}
+{%- if cm_found -%}{%- assign chart_cover = cm_local | relative_url -%}{%- endif -%}
