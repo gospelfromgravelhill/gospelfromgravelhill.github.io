@@ -3,13 +3,15 @@ layout: default
 ---
 
 {%- comment -%}
-  Charts page (/charts/): every post in the "charts" category as a card, newest first.
+  Charts page (/charts/): every post in the "charts" category as a card, A to Z.
+  Search, the Subject menu and sorting are added by assets/js/library.js (shared with the
+  Tracts and Articles libraries). Without JavaScript the full list still shows.
   The page, its menu link, its card on the Home page and its section on the Recent page
   all appear by themselves once the first chart is posted.
   Built and maintained by From Gravel Hill Enterprises - https://fromgravelhill.ca/
 {%- endcomment -%}
 
-{%- assign charts = site.categories.charts | where_exp: "p", "p.layout != 'redirect'" -%}
+{%- assign charts = site.categories.charts | where_exp: "p", "p.layout != 'redirect'" | sort_natural: "title" -%}
 
 <header class="post-header">
   <h1 class="post-title">{{ page.title }}</h1>
@@ -24,9 +26,49 @@ layout: default
 {%- if charts.size == 0 or charts == nil %}
 <p>Charts will be added here.</p>
 {%- else %}
-<ul class="tract-grid chart-grid">
+<form class="tract-tools" role="search" aria-label="Find a chart" data-library="chart-grid" data-noun="charts" data-default-sort="az" hidden>
+  <div class="tract-tools__search">
+    <label for="chart-q" class="tract-tools__label">Search charts</label>
+    <input type="search" id="chart-q" name="q" placeholder="Search by title, subject or Bible book" autocomplete="off">
+  </div>
+
+  <div class="tract-tools__row">
+    <div class="tract-tools__field">
+      <label for="chart-subject" class="tract-tools__label">Subject</label>
+      <select id="chart-subject" name="subject" data-filter data-order="az">
+        <option value="">All subjects</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="chart-author" class="tract-tools__label">Made by</label>
+      <select id="chart-author" name="author" data-filter data-order="az">
+        <option value="">Everyone</option>
+      </select>
+    </div>
+
+    <div class="tract-tools__field">
+      <label for="chart-sort" class="tract-tools__label">Sort</label>
+      <select id="chart-sort" name="sort">
+        <option value="az">Title A–Z</option>
+        <option value="za">Title Z–A</option>
+        <option value="new">Newest first</option>
+      </select>
+    </div>
+
+    <button type="reset" class="tract-tools__clear">Clear</button>
+  </div>
+</form>
+
+<p class="tract-count" role="status" aria-live="polite">{{ charts.size }} chart{% if charts.size != 1 %}s{% endif %}</p>
+
+<ul class="tract-grid chart-grid" id="chart-grid">
   {%- for item in charts -%}
     {%- include chart-card.html post=item -%}
   {%- endfor %}
 </ul>
+
+<p class="tract-empty" hidden>No charts match. Try fewer words, or <button type="button" class="tract-empty__clear">clear the search</button>.</p>
+
+<script src="{{ '/assets/js/library.js' | relative_url }}" defer></script>
 {%- endif %}

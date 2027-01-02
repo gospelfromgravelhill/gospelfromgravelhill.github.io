@@ -70,6 +70,7 @@ PDF = re.compile(r'\{%-?\s*include\s+pdf\.html\s+file="([^"]+\.pdf)"|^book_pdf:\
 CHART_FILE = re.compile(r'^chart_file:\s*"?([^"\r\n]+?)\.\w+"?\s*$', re.M)
 AUTHOR = re.compile(r'^author:\s*"?([^"\r\n]+?)"?\s*$', re.M)
 SCRIPTURE = re.compile(r'^scripture:\s*"?([^"\r\n]+?)"?\s*$', re.M)
+SUBJECT = re.compile(r'^subject:\s*"?([^"\r\n]+?)"?\s*$', re.M)
 AUDIO_DATE = re.compile(r"^(\d{4})-(\d{2})-\d{2}\s+-\s+")
 MONTHS = ("January February March April May June July August September October November December").split()
 TITLE = re.compile(r'^title:\s*(.+?)\s*$', re.M)
@@ -306,10 +307,10 @@ def scriptures():
     return {url.strip("/").split("/")[-1].lower(): row.get("scripture") or "" for url, row in info.items()}
 
 
-def cover_picture(kind, cover_file, title, verses, author=""):
+def cover_picture(kind, cover_file, title, verses, author="", subject=""):
     if kind == "charts":            # a chart may have no author, so its title is only split when it has
         main_title = title[len(author) + 3:] if author and title.startswith(author + " - ") else title
-        small = author or " · ".join([v.strip() for v in verses.split(";") if v.strip()][:2])
+        small = author or " · ".join([v.strip() for v in verses.split(";") if v.strip()][:2]) or subject
         label = KINDS[kind]
     else:
         main_title, small = split_title(title, kind)
@@ -368,8 +369,9 @@ def main(only=()):
                     cover = None
                 own = SCRIPTURE.search(text)
                 author = AUTHOR.search(text)
+                subject = SUBJECT.search(text)
                 img = cover_picture(kind, cover, title, own.group(1) if own else verses.get(post.stem[11:].lower(), ""),
-                                    author.group(1) if author else "")
+                                    author.group(1) if author else "", subject.group(1) if subject else "")
             else:
                 continue
             img.save(out / (post.stem + ".jpg"), quality=84, optimize=True, progressive=True)

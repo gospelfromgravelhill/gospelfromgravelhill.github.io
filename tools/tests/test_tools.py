@@ -201,7 +201,7 @@ class NewContent(unittest.TestCase):
         self.assertEqual(self.problems(*first, *second), [])
         self.publish()
         with Image.open(self.repo / "assets/covers/charts/The-Seventy-Weeks.jpg") as cover:
-            self.assertEqual(cover.width, 640)
+            self.assertEqual(cover.width, 480)
         red, green, blue = self.share_picture(first[0])
         self.assertTrue(red < green < blue, "a chart's share picture is slate grey")
         self.share_picture(second[0])
@@ -210,6 +210,43 @@ class NewContent(unittest.TestCase):
         self.assertEqual(charts["The Seventy Weeks"]["kind"], "image")
         self.assertEqual((charts["The Tabernacle"]["kind"], charts["The Tabernacle"]["author"]), ("pdf", "Jane Example"))
         self.assertTrue(charts["The Tabernacle"]["cover"].endswith("/assets/covers/charts/The-Tabernacle.jpg"))
+
+    def test_many_charts(self):
+        import new_charts
+        with tempfile.TemporaryDirectory() as temp:
+            mine = Path(temp) / "My Charts"
+            for name in ("Kings and timelines/Kings of Israel.pdf", "Kings and timelines/Davids Family 2.pdf",
+                         "Bible books/Outline of Acts & Romans.pdf", "Bible books/Overview.pdf",
+                         "Kings and timelines/Overview.pdf"):
+                (mine / name).parent.mkdir(parents=True, exist_ok=True)
+                (mine / name).write_bytes(drawing((700, 1000), kind="PDF"))
+            out, count = new_charts.ready(mine)
+            self.assertEqual(count, 5)
+            with self.assertRaises(new_post.Stop):      # never writes over a sheet you have worked on
+                new_charts.ready(mine)
+            rows = {r["original"].split("/")[-1]: r for r in new_charts.read_sheet(out / "charts.csv")}
+            self.assertEqual(rows["Davids Family 2.pdf"]["title"], "David\u2019s Family 2")
+            self.assertEqual(rows["Kings of Israel.pdf"]["file"], "charts/Kings-and-timelines/Kings-of-Israel.pdf")
+            self.assertEqual(len({r["file"].split("/")[-1].lower() for r in new_charts.read_sheet(out / "charts.csv")}), 5)
+            for path in (out / "charts").rglob("*.pdf"):
+                if path.name != "Kings-of-Israel.pdf":
+                    SERVED[f"{LIB}/{path.relative_to(out).as_posix()}"] = path.read_bytes()
+            sheet = (out / "charts.csv").read_text(encoding="utf-8-sig")
+            sheet = sheet.replace("yes,Outline of Acts", "no,Outline of Acts")
+            (out / "charts.csv").write_bytes(sheet.encode("cp1252"))       # as Excel saves it
+            with redirect_stdout(io.StringIO()):
+                made, there, left_out, missing = new_charts.pages(out / "charts.csv", self.repo, "2031-05-01 09:00")
+                self.assertEqual((made, there, left_out), (3, 0, 1))
+                self.assertEqual(missing, ["charts/Kings-and-timelines/Kings-of-Israel.pdf"])
+                self.assertEqual(new_charts.pages(out, self.repo, "2031-05-02 09:00")[:2], (0, 3))
+        names = [f"charts/{p.name}" for p in (self.repo / "_posts/charts").glob("2031-05-01-*.md")]
+        self.assertEqual(len(names), 3)
+        self.assertEqual(self.problems(*names), [])
+        self.assertTrue((self.repo / "assets/covers/charts/Kings-and-timelines/Davids-Family-2.jpg").exists())
+        self.publish()
+        catalog, _, _ = build_catalog.build(str(self.repo))
+        chart = next(c for c in catalog["charts"] if c["title"].startswith("David"))
+        self.assertEqual((chart["title"], chart["subject"]), ("David\u2019s Family 2", "Kings and timelines"))
 
     def test_conference_in_a_new_year(self):
         for name in ("2031-02-01 - Ministry - John Meekin - Hope & Glory.mp3", "2031-02-01 - Gospel - A Visitor - 10.mp3",

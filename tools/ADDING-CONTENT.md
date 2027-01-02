@@ -26,7 +26,7 @@ Use dashes instead of spaces, and leave out apostrophes and other marks. **Never
 | Tract | `Tract-The-Title.pdf`; in another language, `Tract-The-Title-Spanish.pdf` | `tracts` |
 | Article | `Author-Name-The-Title.pdf`; in a series, `Author-Name-Series-Name-4.pdf` | `articles/Author-Name` |
 | Book | `Author-Name-The-Title.pdf` | `books` |
-| Chart | `The-Title.pdf`, or a picture: `.jpg` `.png` `.webp` `.gif` | `charts` |
+| Chart | `The-Title.pdf`, or a picture: `.jpg` `.png` `.webp` `.gif` | `charts`, or `charts/Subject-Name` |
 | Recordings | `2027-01-15 - Speaker - Subject.mp3`, together in a folder named `2027-01-15 - Event Name` | their own archive.org item |
 
 Everything except recordings goes in the item `gospel-from-gravel-hill-library`. With the Archive Tool, from its folder:
@@ -91,9 +91,32 @@ The site is published, and these are made for you:
 | Description for search engines | Yes, unless you wrote one | Yes, unless you wrote one | Yes, unless you wrote one | Yes, unless you wrote one | Yes |
 | Its section's page, Recent, Previous and Next | Yes | Yes | Yes | Yes | Yes |
 | Site search, sitemap and feed | Yes | Yes | Yes | Yes | Yes |
-| The app's content list | Yes | Yes | Yes | Listed, but the app has no Charts screen yet | Yes |
+| The app's content list | Yes | Yes | Yes | Yes, from app version 0.0.7 | Yes |
 
 **The first chart** also switches on the Charts link in the menu, the Charts card on the Home page and the Charts section on Recent. Until then they stay hidden.
+
+## Many charts at once
+
+For more than a few charts, use **`tools/Add-Charts.cmd`** in place of Add-Content.cmd. It needs the `pip install` line under One-time setup.
+
+1. **Sort them.** Put the charts in one folder, with a folder inside it for each subject, such as `My Charts/Bible books/`. The folder names become the subjects on the Charts page.
+2. **Get them ready.** Double-click `Add-Charts.cmd`, choose **1**, and drag the folder in. It makes a second folder ending in `- ready` with copies named for the website and a sheet, `charts.csv`. Your own files aren't changed.
+3. **Check the sheet** in Excel, and save it as CSV again:
+   - `title` is a first guess from the file name. Put back any missing `&`, `:` or apostrophe.
+   - `author` is who made the chart. Fill it in for every chart that isn't yours.
+   - `scripture` and `description` are optional.
+   - Put `no` under `use` to leave one out. Don't change `file`.
+4. **Upload** the `charts` folder. Add-Charts.cmd prints the command. It is this one, from the Archive Tool's folder:
+
+   ```
+   python archive_tool.py upload --account gravelhill --identifier gospel-from-gravel-hill-library "C:\path\to\My Charts - ready\charts" --remote-folder charts --dry-run
+   ```
+
+   Every name it shows should start with `charts/`, then the subject. If so, run it again without `--dry-run`.
+5. **Make the pages.** Double-click `Add-Charts.cmd` again, choose **2**, and drag in `charts.csv`. It writes a page and a cover for each chart. It skips any that already have a page or aren't uploaded yet, so it is safe to run again.
+6. **Commit** to `dev` and merge as usual.
+
+Only post charts you have permission to share.
 
 ## Still done by hand
 

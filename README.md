@@ -32,6 +32,7 @@ Follow [tools/ADDING-CONTENT.md](tools/ADDING-CONTENT.md). In short: upload the 
 | Script in `tools/` | What it does | Who runs it |
 |---|---|---|
 | `Add-Content.cmd` (`new_post.py`) | Makes the page for a tract, article, book, chart or set of recordings | You |
+| `Add-Charts.cmd` (`new_charts.py`) | Makes the pages and covers for many charts at once, from a folder and a sheet | You |
 | `make_book_pages.py` | Turns a book's PDF into its "Read online" pages and `.cbz` file | You, for a new book |
 | `check_content.py` | Finds mistakes in posts, and files missing from archive.org | Every pull request |
 | `make_covers.py` | Makes missing covers | Every publish |
@@ -66,7 +67,8 @@ Follow [tools/ADDING-CONTENT.md](tools/ADDING-CONTENT.md). In short: upload the 
   `_includes/book.html` for the lines to fill in (`author:`, `book_pdf:`, `book_pages_folder:`, `book_pages:` and so on).
 - **Charts** (`/charts/`): each chart post is front matter plus `{% include chart.html %}`, and can be a PDF or a picture
   (see the notes at the top of `_includes/chart.html`). The Charts link in the menu, the card on the Home page and the
-  section on Recent stay hidden until the first chart is posted, then show by themselves.
+  section on Recent stay hidden until the first chart is posted, then show by themselves. The page has search, a Subject
+  menu and sorting. A chart's subject is its `subject:` line, or the name of the folder it is in under `charts/`.
 - **Folded cards**: if a tract's cover shows both sides of a fold, add `cover_crop: right-half` (or `left-half`)
   to its front matter. If its cover is already in `assets/covers/`, run
   `python tools/make_covers.py --force --only Name-of-Tract` and commit the new cover.

@@ -557,6 +557,10 @@ def build(site_root):
             cover = "/assets/covers/" + os.path.splitext(chart)[0] + ".jpg"
             if cover in site.static_files:
                 item["cover"] = site.absolute(cover)
+            folders = chart.split("/")
+            subject = str(post.fm.get("subject") or (folders[1].replace("-", " ") if len(folders) > 2 else ""))
+            if subject:
+                item["subject"] = subject
             for key in ("scripture", "description"):
                 if post.fm.get(key):
                     item[key] = str(post.fm[key])
