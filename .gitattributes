@@ -1,0 +1,2 @@
+# Windows needs these line endings to run a .cmd file
+*.cmd text eol=crlf

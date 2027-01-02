@@ -17,6 +17,7 @@ and then commit the changed pictures in assets/covers/.
     --only   part of the file name; put commas between several
     --force  make the cover again even if there is one
     --keep   a folder to keep finished covers in between runs (the website uses this)
+    --minutes  stop after this long, and leave the rest for next time
 
 Folded cards: if page 1 shows both sides of a folded card, add one line to the post:
     cover_crop: right-half    (the front is the right half of page 1; or left-half)
@@ -27,15 +28,16 @@ import hashlib
 import io
 import shutil
 import sys
+import time
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
 from site_content import LIBRARY, Missing, Unreachable, cover_path, download_url, fetch, load_posts
 
 REPO = Path(__file__).resolve().parent.parent
-WIDTH = {"charts": 640}     # charts are wide, so they get a larger picture
+WIDTH = {"charts": 480}     # charts are wide, so they get a larger picture
 USUAL_WIDTH = 300
 
 
@@ -67,17 +69,31 @@ def first_page(main_file):
     return page.render(scale=1400 / max(page.get_size())).to_pil().convert("RGB")
 
 
+def trim(img):
+    """Cuts off a chart's white margins, so the chart fills its card."""
+    ink = ImageChops.difference(img, Image.new("RGB", img.size, "white")).convert("L").point(lambda v: 255 if v > 24 else 0)
+    box = ink.getbbox()
+    if not box or (box[2] - box[0]) * (box[3] - box[1]) < 0.15 * img.width * img.height:
+        return img
+    edge = round(img.width * 0.012)
+    return img.crop((max(0, box[0] - edge), max(0, box[1] - edge), min(img.width, box[2] + edge), min(img.height, box[3] + edge)))
+
+
 def make_cover(post, out):
-    img = first_page(post.main_file)
-    crop = post.fm.get("cover_crop")
+    save_cover(first_page(post.main_file), out, post.kind, post.fm.get("cover_crop"))
+
+
+def save_cover(img, out, kind, crop=None):
     if crop == "right-half":
         img = img.crop((img.width // 2, 0, img.width, img.height))
     elif crop == "left-half":
         img = img.crop((0, 0, img.width // 2, img.height))
-    width = min(img.width, WIDTH.get(post.kind, USUAL_WIDTH))
+    if kind == "charts":
+        img = trim(img)
+    width = min(img.width, WIDTH.get(kind, USUAL_WIDTH))
     img = img.resize((width, max(1, round(img.height * width / img.width))), Image.LANCZOS)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out, quality=80, optimize=True, progressive=True)
+    img.save(out, quality=74 if kind == "charts" else 80, optimize=True, progressive=True)
 
 
 def main(argv=None, repo=REPO):
@@ -85,10 +101,12 @@ def main(argv=None, repo=REPO):
     options.add_argument("--only", default="")
     options.add_argument("--force", action="store_true")
     options.add_argument("--keep", default="")
+    options.add_argument("--minutes", type=float, default=0)
     args = options.parse_args(argv)
     wanted = [w.strip().strip("*").lower() for w in args.only.split(",") if w.strip()]
 
-    made, kept, there, failed = [], 0, 0, []
+    made, kept, there, failed, waiting = [], 0, 0, [], 0
+    stop_at = time.monotonic() + args.minutes * 60 if args.minutes else None
     for post in load_posts(repo):
         if post.redirect or not post.main_file:
             continue
@@ -107,6 +125,9 @@ def main(argv=None, repo=REPO):
                 shutil.copyfile(saved, out)
                 kept += 1
                 continue
+        if stop_at and time.monotonic() > stop_at:
+            waiting += 1
+            continue
         try:
             make_cover(post, out)
         except Missing:
@@ -120,7 +141,8 @@ def main(argv=None, repo=REPO):
             shutil.copyfile(out, saved)
         made.append(out.name)
         print(f"made {out.relative_to(repo).as_posix()} ({out.stat().st_size // 1024} KB)")
-    print(f"Covers: {len(made)} made, {kept} from last time, {there} already there, {len(failed)} not made.")
+    print(f"Covers: {len(made)} made, {kept} from last time, {there} already there, {len(failed)} not made."
+          + (f" {waiting} left for next time." if waiting else ""))
     for line in failed:
         print("  " + line)
     return 0

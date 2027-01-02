@@ -31,7 +31,7 @@ jobs:
       - name: Make covers and share pictures
         timeout-minutes: 20
         run: |
-          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py --minutes 5
           "$RUNNER_TEMP/pictures/bin/python" tools/make_share_pictures.py
 
       - uses: ruby/setup-ruby@v1

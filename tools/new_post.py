@@ -212,11 +212,13 @@ def chart(q, name, posts, topics, now):
     title = q.ask("title", "Title", words(rest))
     author = q.ask("author", "Author (optional; a single dash for none)", author)
     author = "" if author == "-" else author
+    folders = name.split("/")
+    subject = q.ask("subject", "Subject, to group it on the Charts page (optional)", words(folders[1]) if len(folders) > 2 else "")
     scripture = q.ask("scripture", "Main Bible references, with ; between them (optional)")
     description = q.ask("description", "One sentence about it (optional; the site writes one if you leave it)")
     head = front_matter([
         ("title", quoted(f"{author} - {title}" if author else title)), ("date", now), ("category", "charts"),
-        ("author", author), ("chart_file", name),
+        ("subject", quoted(subject) if subject else ""), ("author", author), ("chart_file", name),
         ("scripture", quoted(scripture) if scripture else ""),
         ("description", quoted(description) if description else ""),
     ])

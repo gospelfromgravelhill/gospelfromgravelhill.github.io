@@ -386,24 +386,36 @@ a.tract-tag--topic {
 /* ---------- Charts (/charts/) and chart pages ---------- */
 
 .tract-grid.chart-grid {
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 
-	@media (min-width: 560px) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	@media (min-width: 1000px) {
+	@media (min-width: 800px) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
 .chart-grid .tract-card__cover {
-	aspect-ratio: 3 / 2;
+	aspect-ratio: 4 / 3;
+	background: #fff;
+	border: 1px solid rgba(127, 127, 127, 0.35);
+
+	img {
+		padding: 4px;
+	}
 }
 
 .chart-viewer {
 	margin: 1.5rem 0 2rem;
 	text-align: center;
+}
+
+.chart-viewer__facts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25rem 1.25rem;
+	margin: 0 0 1rem;
+	font-family: $sans-serif;
+	font-size: 0.95rem;
 }
 
 .chart-viewer__picture {
@@ -418,4 +430,16 @@ a.tract-tag--topic {
 		background: #fff;
 		border: 1px solid rgba(127, 127, 127, 0.35);
 	}
+}
+
+// Large screens show the PDF itself, so the small picture isn't needed there
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+	.chart-viewer--pdf .chart-viewer__picture {
+		display: none;
+	}
+}
+
+// The "Made by" menu only helps when there is more than one maker
+.tract-tools__field[hidden] {
+	display: none;
 }

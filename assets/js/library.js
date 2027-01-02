@@ -1,4 +1,4 @@
-/* Library pages (Tracts, Articles): search, menus and sorting.
+/* Library pages (Tracts, Articles, Charts): search, menus and sorting.
    Works on the cards already on the page. Without this script the full list still shows.
 
    Set up in the page's HTML:
@@ -79,6 +79,9 @@
 				opt.textContent = value + ' (' + counts[value] + ')';
 				select.appendChild(opt);
 			});
+			// A menu with nothing to choose between isn't shown
+			var field = select.closest('.tract-tools__field');
+			if (field) field.hidden = Object.keys(counts).length < 2;
 		});
 
 		// Restore choices from the address
@@ -94,7 +97,7 @@
 		sort.value = defaultSort;
 		setSelect(sort, params.get('sort'));
 
-		function byTitle(a, b) { return a.key.localeCompare(b.key); }
+		function byTitle(a, b) { return a.key.localeCompare(b.key, undefined, { numeric: true }); }
 		function compare(a, b) {
 			switch (sort.value) {
 				case 'za': return -byTitle(a, b);

@@ -8,4 +8,4 @@ pagination:
   enabled: false
 ---
 
-Charts on Scripture and doctrine. Open one to see it full size, save it or print it.
+Charts on Scripture and doctrine. Search, or choose a subject, then open any chart to see it full size, save it or print it.

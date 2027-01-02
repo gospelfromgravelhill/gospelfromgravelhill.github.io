@@ -42,7 +42,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/pictures"
           "$RUNNER_TEMP/pictures/bin/pip" install --quiet pillow pypdfium2
-          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py --keep "$RUNNER_TEMP/covers"
+          "$RUNNER_TEMP/pictures/bin/python" tools/make_covers.py --keep "$RUNNER_TEMP/covers" --minutes 12
 
       - name: Make the share pictures
         continue-on-error: true

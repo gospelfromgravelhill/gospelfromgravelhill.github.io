@@ -4,6 +4,7 @@
 
     chart_title   title without "Author - " at the start
     chart_author  the author: line (blank if none)
+    chart_subject the subject: line, or the name of the folder it is in (blank if none)
     chart_url     link to the chart itself
     chart_kind    PDF or Picture
     chart_cover   small picture: assets/covers/charts/<file name>.jpg if there is one
@@ -21,6 +22,11 @@
 	{%- assign chart_title = cm_post.title | remove_first: cm_start | strip -%}
 {%- endif -%}
 {%- assign cm_file = cm_post.chart_file | default: "" -%}
+{%- assign chart_subject = cm_post.subject | default: "" -%}
+{%- if chart_subject == "" -%}
+	{%- assign cm_folders = cm_file | split: "/" -%}
+	{%- if cm_folders.size > 2 -%}{%- assign chart_subject = cm_folders[1] | replace: "-", " " -%}{%- endif -%}
+{%- endif -%}
 {%- assign cm_ext = cm_file | split: "." | last -%}
 {%- assign cm_end = "." | append: cm_ext -%}
 {%- assign cm_base = cm_file | remove: cm_end -%}
